@@ -1,0 +1,3005 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth scroll-pt-14 md:scroll-pt-16">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Week Generative AI Engineer &amp; Architect Curriculum</title>
+
+  <!-- Fonts: Plus Jakarta Sans (Display), Inter (UI), JetBrains Mono (Specs/Code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            porcelain: '#F8FAFC',
+            surface: '#FFFFFF',
+            hairline: '#E2E8F0',
+            midnight: {
+              950: '#070B14',
+              900: '#0C1222',
+              800: '#172038',
+              700: '#243256',
+              600: '#37476E',
+              500: '#53648B',
+              400: '#7B8DB2',
+              300: '#A9B8D4',
+              200: '#CBD5E1',
+            },
+            cobalt: {
+              700: '#1D4ED8',
+              600: '#2563EB',
+              500: '#3B82F6',
+              400: '#60A5FA',
+              100: '#DBEAFE',
+              50: '#EFF6FF',
+            },
+            coral: {
+              600: '#EA580C',
+              500: '#F97316',
+              400: '#FB923C',
+              100: '#FFEDD5',
+              50: '#FFF7ED',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hide scrollbar cleanly for horizontal week pill rails */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Hero blur-to-sharp entrance */
+    @keyframes heroReveal {
+      0% { opacity: 0; transform: translateY(20px); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .hero-reveal {
+      opacity: 0;
+      animation: heroReveal 0.8s var(--ease-out-expo) forwards;
+    }
+
+    /* Scroll reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Deck card swap spring */
+    @keyframes deckSwap {
+      0% { opacity: 0; transform: translateY(14px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .deck-animate {
+      animation: deckSwap 0.42s var(--ease-out-expo) forwards;
+    }
+
+    /* Staggered item entrance */
+    @keyframes staggerFade {
+      0% { opacity: 0; transform: translateX(-8px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .stagger-item {
+      opacity: 0;
+      animation: staggerFade 0.42s var(--ease-out-expo) forwards;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Phase graph active node pulse (paused when offscreen) */
+    @keyframes nodePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+    }
+    .node-pulse {
+      animation: nodePulse 2.4s ease-in-out infinite;
+    }
+
+    /* SVG dashed flow lines */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .svg-flow-line {
+      stroke-dasharray: 5 5;
+      animation: dashFlow 1.6s linear infinite;
+    }
+    #skill-graph.is-offscreen .node-pulse,
+    #skill-graph.is-offscreen .svg-flow-line {
+      animation-play-state: paused;
+    }
+
+    /* Sliding active pill indicator for the 10-Week Deck */
+    #weekPillSlider {
+      transition: transform 0.38s var(--ease-spring), width 0.38s var(--ease-spring);
+      will-change: transform, width;
+    }
+
+    /* Dual-row opposing infinite marquee */
+    @keyframes marqueeLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+    .marquee-track-left {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeLeft 42s linear infinite;
+    }
+    .marquee-track-right {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeRight 46s linear infinite;
+    }
+    .marquee-shell:hover .marquee-track-left,
+    .marquee-shell:hover .marquee-track-right,
+    .marquee-shell.is-offscreen .marquee-track-left,
+    .marquee-shell.is-offscreen .marquee-track-right {
+      animation-play-state: paused;
+    }
+
+    /* Expandable day-wise syllabus panel animation */
+    @keyframes daywiseEnter {
+      0% { opacity: 0; transform: translateY(-6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .daywise-panel-enter {
+      animation: daywiseEnter 0.32s var(--ease-out-expo) forwards;
+    }
+
+    /* Inline code chips inside day-wise syllabus descriptions */
+    .syllabus-code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.84em;
+      padding: 0.08rem 0.38rem;
+      border-radius: 0.3rem;
+      background-color: #EFF4FF;
+      color: #1D4ED8;
+      border: 1px solid #DBE7FE;
+      white-space: nowrap;
+    }
+
+    /* Outskill-inspired Scroll-Driven Radial Wheel animations */
+    .wheel-wedge {
+      transition: fill 0.35s var(--ease-out-expo), stroke 0.35s var(--ease-out-expo), filter 0.3s ease;
+      cursor: pointer;
+    }
+    .wheel-wedge:hover {
+      filter: brightness(1.3);
+    }
+    .wheel-rim-label {
+      transition: fill 0.3s ease, opacity 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    #wheelSweepSector {
+      will-change: transform;
+    }
+    @keyframes hubSwap {
+      0% { opacity: 0; transform: translateY(8px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .hub-swap-anim {
+      animation: hubSwap 0.34s var(--ease-out-expo) forwards;
+    }
+
+    /* Responsive Height-Aware Presentation Guard (Zero Off-Screen Clipping) */
+    .ppt-section-unpinned {
+      height: auto !important;
+    }
+    .ppt-stage-unpinned {
+      position: relative !important;
+      top: auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      padding-top: 2rem !important;
+      padding-bottom: 2rem !important;
+    }
+    #heroStickyStage.ppt-stage-unpinned {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+
+    @media (min-width: 768px) and (max-height: 820px) {
+      #heroStickyStage .hero-inner-pad {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+      }
+      #heroStickyStage h1 {
+        font-size: clamp(2.15rem, 3.8vw, 3.15rem) !important;
+        margin-top: 0.75rem !important;
+      }
+      #heroStickyStage .hero-subcopy {
+        margin-top: 0.9rem !important;
+        font-size: 0.95rem !important;
+      }
+      #heroStickyStage .hero-cta-row {
+        margin-top: 1.25rem !important;
+      }
+      #heroMetaGrid {
+        margin-top: 1.75rem !important;
+      }
+      #heroMetaGrid .hero-meta-cell {
+        padding-top: 0.85rem !important;
+        padding-bottom: 0.85rem !important;
+      }
+
+      #wheelStickyStage .wheel-heading {
+        font-size: clamp(1.75rem, 3vw, 2.5rem) !important;
+      }
+      #wheelStickyStage .wheel-graphic-box {
+        max-width: 340px !important;
+      }
+
+      #phaseStickyStage {
+        padding-top: 1rem !important;
+        padding-bottom: 1rem !important;
+      }
+      #phaseNodeRail button {
+        padding: 0.45rem 0.6rem !important;
+      }
+      #phaseDetailPanel {
+        margin-top: 0.75rem !important;
+        padding: 1rem 1.25rem !important;
+      }
+
+      #deckStickyStage {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+      }
+      #weekTabsShell {
+        margin-top: 0.65rem !important;
+      }
+      #activeWeekCardContainer {
+        margin-top: 0.65rem !important;
+      }
+      #activeWeekCardContainer .deck-card-header {
+        padding: 0.85rem 1.25rem !important;
+      }
+      #activeWeekCardContainer .deck-card-header h3 {
+        margin-top: 0.4rem !important;
+        font-size: 1.25rem !important;
+      }
+      #activeWeekCardContainer .deck-card-col {
+        padding: 0.85rem 1.25rem !important;
+      }
+      #activeWeekCardContainer .deck-card-footer {
+        padding: 0.6rem 1.25rem !important;
+      }
+    }
+
+    @media (min-width: 768px) and (max-height: 755px) {
+      #deckStickyStage {
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+      }
+      #deckStickyStage h2 {
+        font-size: 1.75rem !important;
+        margin-top: 0.15rem !important;
+      }
+      #weekTabsShell {
+        margin-top: 0.45rem !important;
+      }
+      #activeWeekCardContainer {
+        margin-top: 0.45rem !important;
+      }
+      #activeWeekCardContainer .deck-card-header {
+        padding: 0.7rem 1.15rem !important;
+      }
+      #activeWeekCardContainer .deck-card-col {
+        padding: 0.7rem 1.15rem !important;
+      }
+      #activeWeekCardContainer .deck-card-col .space-y-2 > div {
+        padding: 0.5rem 0.65rem !important;
+      }
+    }
+
+    /* Smooth GPU-accelerated Parallax & PPT Slide Progression */
+    [data-parallax] {
+      will-change: transform;
+    }
+    .hero-meta-cell {
+      cursor: pointer;
+      transition: background-color 0.35s var(--ease-out-expo), border-color 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), transform 0.35s var(--ease-out-expo), opacity 0.35s var(--ease-out-expo);
+    }
+    #heroMetaGrid.has-active-meta .hero-meta-cell:not(.is-highlighted) {
+      opacity: 0.52;
+    }
+    .hero-meta-cell.is-highlighted {
+      background-color: #EFF6FF;
+      box-shadow: inset 0 3px 0 0 #2563EB, 0 12px 28px -12px rgba(37, 99, 235, 0.28);
+      transform: translateY(-3px);
+      opacity: 1;
+    }
+    .index-week-row {
+      position: relative;
+      transition: background-color 0.32s var(--ease-out-expo), box-shadow 0.32s var(--ease-out-expo), opacity 0.32s var(--ease-out-expo);
+    }
+    #curriculumIndexBody.has-scroll-active .index-week-row:not(.is-scroll-active) {
+      opacity: 0.52;
+    }
+    .index-week-row.is-scroll-active {
+      background-color: #EFF6FF;
+      box-shadow: inset 4px 0 0 0 #2563EB, 0 8px 24px -10px rgba(37, 99, 235, 0.22);
+      opacity: 1;
+    }
+    .marquee-parallax-wrap {
+      will-change: transform, opacity;
+      transition: opacity 0.4s var(--ease-out-expo);
+    }
+    .marquee-parallax-wrap.is-row-dimmed {
+      opacity: 0.5;
+    }
+    .marquee-parallax-wrap.is-row-active {
+      opacity: 1;
+    }
+
+    /* Minimal Floating PPT Slide Rail & Compact Laptop/Mobile Bar */
+    #pptSlideRail,
+    #pptSlideCompactBar {
+      background-color: rgba(255, 255, 255, 0.9);
+      border-color: #E2E8F0;
+      box-shadow: 0 10px 30px -10px rgba(7, 11, 20, 0.16);
+    }
+    #pptSlideRail.is-dark-slide,
+    #pptSlideCompactBar.is-dark-slide {
+      background-color: rgba(12, 18, 34, 0.88);
+      border-color: rgba(55, 71, 110, 0.75);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.5);
+    }
+    .ppt-rail-btn {
+      color: #64748B;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+    .ppt-rail-btn:hover {
+      color: #070B14;
+      background-color: rgba(226, 232, 240, 0.6);
+    }
+    #pptSlideRail.is-dark-slide .ppt-rail-btn,
+    #pptSlideCompactBar.is-dark-slide .ppt-rail-btn {
+      color: #94A3B8;
+    }
+    #pptSlideRail.is-dark-slide .ppt-rail-btn:hover,
+    #pptSlideCompactBar.is-dark-slide .ppt-rail-btn:hover {
+      color: #FFFFFF;
+      background-color: rgba(36, 50, 86, 0.7);
+    }
+    #pptSlideCompactBar.is-dark-slide #pptCompactLabel {
+      color: #E2E8F0;
+    }
+    .ppt-slide-dot {
+      transition: height 0.28s var(--ease-spring), width 0.28s var(--ease-spring), background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      .hero-reveal, .reveal-on-scroll, .deck-animate, .stagger-item, .daywise-panel-enter, .hub-swap-anim {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+      }
+      .marquee-track-left, .marquee-track-right, .svg-flow-line, .node-pulse {
+        animation: none !important;
+      }
+      [data-parallax], .marquee-parallax-wrap, .hero-meta-cell.is-highlighted {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-porcelain text-midnight-950 font-sans antialiased overflow-x-clip selection:bg-cobalt-100 selection:text-cobalt-700">
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY HEADER + TOP SCROLL PROGRESS LINE                           -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-surface/90 backdrop-blur-md border-b border-hairline">
+    <!-- Live Scroll Progress Line (GPU scaleX) -->
+    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-cobalt-600 via-cobalt-400 to-coral-500 origin-left" id="scrollProgress" style="transform: scaleX(0); will-change: transform;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-16 flex items-center justify-between">
+      <!-- Brand / Syllabus Mark -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-midnight-950 text-white flex items-center justify-center font-mono text-xs font-semibold group-hover:bg-cobalt-600 transition-colors">
+          10W
+        </span>
+        <div class="leading-tight">
+          <span class="block font-display text-sm font-bold tracking-tight text-midnight-950">GenAI Architect</span>
+          <span class="block font-mono text-[10px] uppercase tracking-[0.14em] text-midnight-400">Curriculum · 88.5 Hrs</span>
+        </div>
+      </a>
+
+      <!-- Curriculum-Only Anchor Navigation -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-midnight-500" aria-label="Curriculum Navigation">
+        <a href="#who-is-it-for" class="hover:text-midnight-950 transition-colors">Roles &amp; Outcomes</a>
+        <a href="#skill-graph" class="hover:text-midnight-950 transition-colors">Phase Map</a>
+        <a href="#curriculum-deck" class="hover:text-midnight-950 transition-colors">Weekly Syllabus</a>
+        <a href="#topics-marquee" class="hover:text-midnight-950 transition-colors">Core Stack</a>
+        <a href="#full-index" class="hover:text-midnight-950 transition-colors">10-Week Index</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button
+        type="button"
+        onclick="toggleMobileMenu()"
+        aria-label="Toggle navigation menu"
+        class="md:hidden p-2 rounded-lg border border-hairline text-midnight-800 hover:bg-porcelain transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-hairline px-4 py-3 space-y-1">
+      <a href="#who-is-it-for" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Roles &amp; Outcomes</a>
+      <a href="#skill-graph" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Phase Map</a>
+      <a href="#curriculum-deck" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Weekly Syllabus</a>
+      <a href="#topics-marquee" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Core Stack</a>
+      <a href="#full-index" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">10-Week Index</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =================================================================== -->
+    <!-- 2. EDITORIAL HERO + 4-COLUMN HAIRLINE CURRICULUM METADATA STRIP     -->
+    <!-- =================================================================== -->
+    <section id="hero-slide" class="relative bg-surface border-b border-hairline overflow-x-clip md:h-[205vh]">
+      <div id="heroStickyStage" class="md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center overflow-x-clip">
+        <!-- Subtle Architectural Top Glow (Parallax Layer Clipped Independently) -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+          <div data-parallax="-0.38" class="absolute -top-24 right-0 w-[340px] sm:w-[460px] h-[340px] sm:h-[460px] rounded-full bg-cobalt-100/70 blur-[100px]"></div>
+          <div data-parallax="0.28" class="absolute -bottom-28 -left-20 w-[260px] sm:w-[340px] h-[260px] sm:h-[340px] rounded-full bg-coral-100/55 blur-[95px]"></div>
+        </div>
+
+        <div class="hero-inner-pad relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-12 lg:py-14">
+          <div class="max-w-4xl">
+            <p class="hero-reveal inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] sm:tracking-[0.18em] text-cobalt-600 font-semibold" style="animation-delay: 0.05s">
+              <span class="w-1.5 h-1.5 rounded-full bg-coral-500"></span>
+              10-Week Sprint · 88.5 Total Hours · Mon–Sat (Sundays Off)
+            </p>
+
+            <h1 class="hero-reveal mt-4 font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-[-0.035em] text-midnight-950 leading-[1.08]" style="animation-delay: 0.14s">
+              From Python &amp; RAG foundations to production AI architecture.
+            </h1>
+
+            <p class="hero-reveal hero-subcopy mt-4 sm:mt-5 text-sm sm:text-lg text-midnight-500 leading-relaxed max-w-2xl" style="animation-delay: 0.24s">
+              A strict 10-week syllabus built around one evolving monorepo (<code class="syllabus-code">genai-platform/</code>)—spanning Foundations, Retrieval, Automation, Agents, Multi-Agent Systems, Quality, Customisation, Architecture, and Capstone Design Defence.
+            </p>
+
+            <div class="hero-reveal hero-cta-row mt-6 sm:mt-7 flex flex-wrap items-center gap-3" style="animation-delay: 0.34s">
+              <a href="#curriculum-deck" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-midnight-950 text-white text-xs sm:text-sm font-semibold hover:bg-cobalt-600 transition-colors">
+                <span>Explore Weekly Syllabus</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <a href="#full-index" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-porcelain text-midnight-800 border border-hairline text-xs sm:text-sm font-semibold hover:border-cobalt-500 hover:text-cobalt-700 transition-colors">
+                <span>Open Day-Wise Index</span>
+                <span class="font-mono text-xs text-midnight-400">Mon–Sat</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 4-Column Outskill-Style Hairline Metadata Strip (Scroll-Highlighted Sequentially) -->
+          <div id="heroMetaGrid" class="hero-reveal mt-8 sm:mt-11 lg:mt-14 grid grid-cols-2 md:grid-cols-4 border-t border-b border-hairline" style="animation-delay: 0.42s">
+            <div data-hero-meta="0" onclick="focusHeroMeta(0)" class="hero-meta-cell py-3.5 sm:py-5 px-3 sm:px-5">
+              <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-midnight-400">Duration</p>
+              <p class="mt-1 sm:mt-1.5 font-display text-sm sm:text-lg lg:text-xl font-bold text-midnight-950">10 Weeks · 88.5 hrs</p>
+            </div>
+            <div data-hero-meta="1" onclick="focusHeroMeta(1)" class="hero-meta-cell py-3.5 sm:py-5 px-3 sm:px-5 border-l border-hairline">
+              <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-midnight-400">Structure</p>
+              <p class="mt-1 sm:mt-1.5 font-display text-sm sm:text-lg lg:text-xl font-bold text-midnight-950">9 Phases · 10 Weeks</p>
+            </div>
+            <div data-hero-meta="2" onclick="focusHeroMeta(2)" class="hero-meta-cell py-3.5 sm:py-5 px-3 sm:px-5 border-t md:border-t-0 md:border-l border-hairline">
+              <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-midnight-400">Cadence</p>
+              <p class="mt-1 sm:mt-1.5 font-display text-sm sm:text-lg lg:text-xl font-bold text-midnight-950">Mon–Sat · Sundays Off</p>
+            </div>
+            <div data-hero-meta="3" onclick="focusHeroMeta(3)" class="hero-meta-cell py-3.5 sm:py-5 px-3 sm:px-5 border-t md:border-t-0 border-l border-hairline">
+              <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-midnight-400">Progression</p>
+              <p class="mt-1 sm:mt-1.5 font-display text-sm sm:text-lg lg:text-xl font-bold text-midnight-950">Foundations → Capstone</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 2B. WHO IS THIS COURSE FOR & WHAT YOU WILL BECOME (SCROLL WHEEL)    -->
+    <!-- =================================================================== -->
+    <section id="who-is-it-for" class="relative bg-midnight-950 text-porcelain border-b border-midnight-800 h-[250vh] sm:h-[280vh] lg:h-[320vh] overflow-x-clip">
+      <!-- Sticky Viewport Stage Active Across Mobile, Preview Pane & Desktop -->
+      <div id="wheelStickyStage" class="sticky top-14 md:top-16 min-h-[calc(100vh-3.5rem)] md:min-h-[calc(100vh-4rem)] flex items-center py-5 sm:py-6 lg:py-0 overflow-x-clip">
+        <!-- Subtle Radial Ambient Glow (Shifts Cobalt -> Coral as You Scroll + Parallax) -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+          <div id="wheelAmbientPrimary" data-parallax="-0.3" class="absolute top-1/2 right-1/4 -translate-y-1/2 w-[340px] sm:w-[480px] h-[340px] sm:h-[480px] rounded-full bg-cobalt-600/15 blur-[110px] transition-colors duration-700"></div>
+          <div data-parallax="0.24" class="absolute bottom-0 left-0 w-[220px] sm:w-[300px] h-[220px] sm:h-[300px] rounded-full bg-coral-500/10 blur-[90px]"></div>
+        </div>
+        <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 lg:gap-8 items-center">
+
+            <!-- Left Column: Eyebrow, Bold Outskill-Style Headline & Dual Pill Groups -->
+            <div class="md:col-span-5 space-y-2.5 sm:space-y-4 lg:space-y-5">
+              <div>
+                <p id="wheelSectionEyebrow" class="text-[10px] sm:text-xs font-mono uppercase tracking-[0.18em] text-cobalt-400 font-semibold transition-colors duration-300">
+                  Who Is This Course For → What You Will Become
+                </p>
+                <h2 class="wheel-heading mt-1.5 sm:mt-2.5 font-display text-xl sm:text-3xl md:text-4xl lg:text-[3rem] font-bold tracking-[-0.03em] text-white leading-[1.08]">
+                  Where you start.<br />
+                  The AI engineer<br class="hidden sm:inline" />
+                  you become.
+                </h2>
+                <p class="mt-1.5 sm:mt-2.5 text-xs sm:text-sm lg:text-base text-midnight-400 leading-relaxed max-w-md">
+                  Scroll to rotate through the entry profiles and the exact production roles this 10-week curriculum builds toward.
+                </p>
+              </div>
+
+              <!-- Two-Row Outskill-Inspired Selector Pill Grid -->
+              <div class="space-y-3 pt-0.5">
+                <!-- Group 1: Who Is This Course For -->
+                <div>
+                  <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-cobalt-400 font-semibold mb-1.5">
+                    Who Is This Course For
+                  </p>
+                  <div id="audienceForPills" role="tablist" aria-label="Who Is This Course For" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
+                </div>
+
+                <!-- Group 2: What You Will Become -->
+                <div>
+                  <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-coral-400 font-semibold mb-1.5">
+                    What You Will Become
+                  </p>
+                  <div id="audienceBecomePills" role="tablist" aria-label="What You Will Become" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
+                </div>
+              </div>
+
+              <!-- Active Stage Curriculum Readout + Scroll Indicator Dots -->
+              <div class="pt-3 border-t border-midnight-800/90 space-y-2 max-w-md">
+                <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em]">
+                  <span id="wheelStageCounter" class="text-cobalt-400 font-semibold">01 / 06 · Entry Profile</span>
+                  <span id="wheelStageMeta" class="text-midnight-400 truncate">Weeks 1–10 · Guided Ramp</span>
+                </div>
+                <p id="wheelStageSummary" class="text-xs sm:text-sm text-midnight-300 leading-relaxed line-clamp-3 sm:line-clamp-none min-h-0 sm:min-h-[3.25rem]"></p>
+                <div class="flex items-center justify-between pt-0.5">
+                  <div id="wheelStepDots" class="flex items-center gap-1.5 sm:gap-2" aria-label="Wheel Stages"></div>
+                  <div class="flex items-center gap-2">
+                    <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-midnight-500">
+                      <span>Scroll or click</span>
+                      <svg class="w-3 h-3 animate-bounce text-midnight-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </span>
+                    <button type="button" onclick="stepWheelStage(-1)" aria-label="Previous role" class="w-7 h-7 rounded-lg border border-midnight-700 bg-midnight-900/80 text-midnight-300 hover:text-white hover:border-midnight-500 flex items-center justify-center transition-colors">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button type="button" onclick="stepWheelStage(1)" aria-label="Next role" class="w-7 h-7 rounded-lg border border-midnight-700 bg-midnight-900/80 text-midnight-300 hover:text-white hover:border-midnight-500 flex items-center justify-center transition-colors">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Outskill-Style 6-Wedge Scroll-Driven Radial Wheel -->
+            <div class="md:col-span-7 flex items-center justify-center p-2 sm:p-0">
+              <div class="wheel-graphic-box relative w-full max-w-[200px] sm:max-w-[300px] md:max-w-[380px] lg:max-w-[490px] aspect-square select-none">
+                <svg id="audienceWheelSvg" viewBox="0 0 560 560" class="w-full h-full overflow-visible" role="img" aria-label="Scroll-driven 6-stage radial wheel from Beginners, Software Developers, and Freelancers to GenAI Architect/Engineer, FDE, and AI-Assisted SDE">
+                  <defs id="wheelSvgDefs">
+                    <!-- Directional Luminous Wedge Gradient (Who It's For — Electric Cobalt) -->
+                    <linearGradient id="sweepGradFor" x1="0%" y1="0%" x2="100%" y2="85%">
+                      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.92" />
+                      <stop offset="50%" stop-color="#2563EB" stop-opacity="0.55" />
+                      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.2" />
+                    </linearGradient>
+                    <!-- Directional Luminous Wedge Gradient (What You Become — Signal Coral) -->
+                    <linearGradient id="sweepGradBecome" x1="0%" y1="0%" x2="100%" y2="85%">
+                      <stop offset="0%" stop-color="#F97316" stop-opacity="0.92" />
+                      <stop offset="50%" stop-color="#EA580C" stop-opacity="0.55" />
+                      <stop offset="100%" stop-color="#1C1917" stop-opacity="0.2" />
+                    </linearGradient>
+                    <!-- Inactive Alternating Subtle Midnight Slate Fills -->
+                    <linearGradient id="idleWedgeDark" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#11192E" />
+                      <stop offset="100%" stop-color="#0A0F1D" />
+                    </linearGradient>
+                    <linearGradient id="idleWedgeAlt" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#17223C" />
+                      <stop offset="100%" stop-color="#0D1426" />
+                    </linearGradient>
+                    <!-- Leading Edge Sharp Signal Beam (Cobalt & Coral Modes) -->
+                    <linearGradient id="beamLineCobalt" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#93C5FD" />
+                      <stop offset="45%" stop-color="#3B82F6" />
+                      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.4" />
+                    </linearGradient>
+                    <linearGradient id="beamLineCoral" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FDBA74" />
+                      <stop offset="45%" stop-color="#F97316" />
+                      <stop offset="100%" stop-color="#C2410C" stop-opacity="0.4" />
+                    </linearGradient>
+                    <!-- Soft Glow Filter for Leading Edge Beam -->
+                    <filter id="beamGlow" x="-80%" y="-20%" width="260%" height="140%">
+                      <feGaussianBlur stdDeviation="3.5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Subtle Outer Guide Ring -->
+                  <circle cx="280" cy="280" r="233" fill="none" stroke="#1E2B4B" stroke-width="1" opacity="0.6" />
+
+                  <!-- 6 Base Interactive Radial Wedges (Populated by JS) -->
+                  <g id="wheelWedgesGroup"></g>
+
+                  <!-- Smoothly Rotating Outskill-Style Active Illuminated Sector + Crisp Leading Beam -->
+                  <g id="wheelSweepSector" transform="rotate(0 280 280)" class="pointer-events-none">
+                    <path id="wheelSweepWedgePath" fill="url(#sweepGradFor)" stroke="#60A5FA" stroke-width="1.4" stroke-opacity="0.7" />
+                    <g filter="url(#beamGlow)">
+                      <line id="wheelBeamLine" x1="280" y1="48" x2="280" y2="148" stroke="url(#beamLineCobalt)" stroke-width="3.2" stroke-linecap="round" />
+                      <circle id="wheelBeamTip" cx="280" cy="48" r="3.8" fill="#93C5FD" />
+                    </g>
+                  </g>
+
+                  <!-- Curved Outer Rim Labels (Populated by JS) -->
+                  <g id="wheelLabelsGroup"></g>
+
+                  <!-- Inner Recessed Double Circular Hub (Outskill Center Dial Aesthetic) -->
+                  <circle cx="280" cy="280" r="145" fill="#070B14" stroke="#172038" stroke-width="2" />
+                  <circle cx="280" cy="280" r="134" fill="#0A101E" stroke="#243256" stroke-width="1.25" />
+                </svg>
+
+                <!-- Centered HTML Hub Overlay for Crisp Typography -->
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <div id="wheelHubContent" class="w-[46%] max-w-[230px] text-center px-1.5">
+                    <p id="hubEyebrow" class="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-cobalt-400 font-semibold">
+                      WHO THIS IS FOR
+                    </p>
+                    <h3 id="hubTitle" class="mt-1.5 font-display text-base sm:text-xl lg:text-[1.65rem] font-bold tracking-[-0.02em] text-white leading-tight">
+                      Beginners
+                    </h3>
+                    <p id="hubSub" class="mt-1.5 text-[11px] sm:text-xs lg:text-sm text-midnight-400 font-medium leading-snug">
+                      Zero to production AI builder
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. INTERACTIVE PHASE CONNECTION GRAPH (SCROLL-DRIVEN PPT SLIDE)     -->
+    <!-- =================================================================== -->
+    <section id="skill-graph" class="relative bg-midnight-900 text-porcelain border-b border-midnight-800 md:h-[280vh] overflow-x-clip">
+      <div id="phaseStickyStage" class="md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center md:py-6 overflow-x-clip">
+        <!-- Parallax Architectural Grid & Ambient Depth -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+          <div data-parallax="-0.3" class="absolute -inset-y-24 inset-x-0 bg-arch-grid opacity-90"></div>
+          <div data-parallax="0.24" class="absolute -top-24 left-1/3 w-[420px] h-[420px] rounded-full bg-cobalt-600/15 blur-[110px]"></div>
+        </div>
+        <!-- Cursor-follow spotlight -->
+        <div id="graphSpotlight" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"></div>
+
+        <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-5">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-[0.18em] text-cobalt-400 font-semibold">
+                9-Phase Architecture Progression
+              </p>
+              <h2 class="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.025em] text-white">
+                Every phase feeds the next layer of your system.
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-midnight-400 max-w-md">
+              Select any phase node below to trace how each weekly module connects inside <code class="font-mono text-cobalt-400">genai-platform/</code>.
+            </p>
+          </div>
+
+          <!-- Phase Nodes Strip (Highlights 01 -> 09 One by One on Scroll) -->
+          <div class="reveal-on-scroll mt-4 sm:mt-6">
+            <div id="phaseNodeRail" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-1.5 sm:gap-2"></div>
+          </div>
+
+          <!-- Animated SVG Connection Bridge -->
+          <div class="hidden lg:block mt-2 mb-1" aria-hidden="true">
+            <svg viewBox="0 0 1120 28" class="w-full h-7 overflow-visible">
+              <line x1="60" y1="14" x2="1060" y2="14" stroke="#1E2B4B" stroke-width="2" />
+              <line id="phaseFlowActiveLine" x1="60" y1="14" x2="60" y2="14" stroke="#3B82F6" stroke-width="2.5" class="svg-flow-line" />
+            </svg>
+          </div>
+
+          <!-- Active Phase Architectural Breakdown Card -->
+          <div id="phaseDetailPanel" class="reveal-on-scroll mt-3.5 sm:mt-4 rounded-2xl border border-midnight-700/80 bg-midnight-950/85 backdrop-blur-sm p-4 sm:p-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. INTERACTIVE 10-WEEK SYLLABUS DECK (SCROLL-DRIVEN PPT SLIDE)      -->
+    <!-- =================================================================== -->
+    <section id="curriculum-deck" class="relative bg-porcelain border-b border-hairline md:h-[340vh] overflow-x-clip">
+      <div id="deckStickyStage" class="md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center md:py-5 overflow-x-clip">
+        <!-- Subtle Parallax Background Accent -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+          <div data-parallax="-0.3" class="absolute top-10 right-0 w-[380px] h-[380px] rounded-full bg-cobalt-100/60 blur-[100px]"></div>
+        </div>
+
+        <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <!-- Section Header + View Controls -->
+          <div class="reveal-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-3 sm:gap-5">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-[0.18em] text-cobalt-600 font-semibold">
+                10 Weeks · 88.5 Hours · Single Monorepo
+              </p>
+              <h2 class="mt-1.5 font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-[-0.025em] text-midnight-950">
+                From Foundations to Design Defence.
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm lg:text-base text-midnight-500 max-w-2xl">
+                Tap a week (<kbd class="font-mono text-xs px-1.5 py-0.5 bg-surface border border-hairline rounded">←</kbd> / <kbd class="font-mono text-xs px-1.5 py-0.5 bg-surface border border-hairline rounded">→</kbd>) to inspect its module focus, hands-on outputs, and monorepo milestone.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <!-- Deck vs All Weeks Toggle -->
+              <div class="inline-flex rounded-xl bg-surface border border-hairline p-1">
+                <button
+                  id="btnDeckMode"
+                  type="button"
+                  onclick="setDeckMode('deck')"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-midnight-950 text-white transition-colors"
+                >
+                  Week Explorer
+                </button>
+                <button
+                  id="btnAllMode"
+                  type="button"
+                  onclick="setDeckMode('all')"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-midnight-500 hover:text-midnight-950 transition-colors"
+                >
+                  All 10 Weeks
+                </button>
+              </div>
+
+              <!-- Auto-Walkthrough Toggle -->
+              <button
+                id="btnAutoPlay"
+                type="button"
+                onclick="toggleAutoPlay()"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface border border-hairline text-xs font-semibold text-midnight-700 hover:border-cobalt-500 hover:text-cobalt-700 transition-colors"
+              >
+                <span id="autoPlayDot" class="w-2 h-2 rounded-full bg-midnight-300"></span>
+                <span id="autoPlayLabel">Auto-Walkthrough</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sliding-Pill Week Selector Rail -->
+          <div id="weekTabsShell" class="reveal-on-scroll mt-4 sm:mt-5 relative overflow-x-auto no-scrollbar pb-1">
+            <div id="weekTabsTrack" class="relative inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-surface border border-hairline min-w-max">
+              <!-- Physically Gliding Active Background Indicator -->
+              <div id="weekPillSlider" class="absolute top-1.5 left-1.5 h-[calc(100%-0.75rem)] rounded-xl bg-midnight-950 pointer-events-none"></div>
+              <!-- Week 01–10 Buttons injected by JS -->
+            </div>
+          </div>
+
+          <!-- Active Week Detail Card (Steps W01 -> W10 One by One on Scroll) -->
+          <div id="activeWeekCardContainer" class="mt-3.5 sm:mt-4"></div>
+
+          <!-- Stacked All-10-Weeks Grid (Hidden by Default) -->
+          <div id="allWeeksGrid" class="hidden mt-8 grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. DUAL-ROW INFINITE CORE STACK MARQUEE                             -->
+    <!-- =================================================================== -->
+    <section id="topics-marquee" class="relative py-16 sm:py-24 bg-surface border-b border-hairline overflow-hidden">
+      <div data-parallax="0.28" class="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-coral-100/50 blur-[90px]"></div>
+      <div data-parallax="-0.24" class="pointer-events-none absolute -right-24 top-1/3 w-[300px] h-[300px] rounded-full bg-cobalt-100/50 blur-[90px]"></div>
+
+      <div data-parallax="0.08" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-mono uppercase tracking-[0.18em] text-cobalt-600 font-semibold">
+            Audited December 2026 Stack
+          </p>
+          <h2 class="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-midnight-950">
+            Click any technology to jump straight to its week.
+          </h2>
+        </div>
+        <p class="text-xs font-mono text-midnight-400">Hover to pause · Click any pill to inspect</p>
+      </div>
+
+      <div class="relative marquee-shell space-y-3.5">
+        <div id="marqueeWrapTop" class="marquee-parallax-wrap">
+          <div id="marqueeRowTop" class="marquee-track-left gap-3 px-3"></div>
+        </div>
+        <div id="marqueeWrapBottom" class="marquee-parallax-wrap">
+          <div id="marqueeRowBottom" class="marquee-track-right gap-3 px-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. 10-WEEK CURRICULUM INDEX WITH EXPANDABLE MON–SUN DAY-WISE VIEW   -->
+    <!-- =================================================================== -->
+    <section id="full-index" class="relative py-16 sm:py-24 bg-porcelain overflow-x-clip">
+      <div data-parallax="-0.22" class="pointer-events-none absolute top-12 right-0 w-[340px] h-[340px] rounded-full bg-cobalt-100/40 blur-[100px]"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div data-parallax="0.06" class="reveal-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-[0.18em] text-cobalt-600 font-semibold">
+              Full Day-by-Day Syllabus · 88.5 Hours
+            </p>
+            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-midnight-950">
+              10-Week Curriculum Index
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-midnight-500 max-w-2xl">
+              Click <span class="font-semibold text-midnight-900">Open</span> on any week to expand its exact Mon–Sat schedule, time blocks, focus topics, and monorepo deliverables.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onclick="toggleAllIndexWeeks()"
+            class="self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-hairline text-xs font-semibold text-midnight-800 hover:border-cobalt-500 hover:text-cobalt-700 transition-colors"
+          >
+            <svg class="w-4 h-4 text-cobalt-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
+            </svg>
+            <span id="toggleAllDaysLabel">Expand All Days</span>
+          </button>
+        </div>
+
+        <!-- Phase Filter Pills -->
+        <div id="indexPhaseFilters" class="reveal-on-scroll mt-6 flex flex-wrap gap-2"></div>
+
+        <!-- 10-Week Expandable Table -->
+        <div class="reveal-on-scroll mt-6 rounded-2xl border border-hairline bg-surface shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-midnight-950 text-white text-[11px] font-mono uppercase tracking-[0.14em]">
+                  <th class="py-3 sm:py-3.5 px-2.5 sm:px-5 w-11 sm:w-16 text-center">Wk</th>
+                  <th class="py-3 sm:py-3.5 px-3 sm:px-5 w-36 sm:w-40 hidden sm:table-cell">Phase</th>
+                  <th class="py-3 sm:py-3.5 px-3 sm:px-5">Module Focus</th>
+                  <th class="py-3 sm:py-3.5 px-3 sm:px-5 w-28 text-right hidden md:table-cell">Hours</th>
+                  <th class="py-3 sm:py-3.5 px-2.5 sm:px-5 w-20 sm:w-28 text-right">Schedule</th>
+                </tr>
+              </thead>
+              <tbody id="curriculumIndexBody" class="divide-y divide-hairline text-sm"></tbody>
+              <tfoot>
+                <tr class="bg-midnight-950/5 border-t-2 border-midnight-950/15 font-mono text-xs">
+                  <td colspan="2" class="sm:hidden py-3 px-3 font-bold text-midnight-950">
+                    Total Program Commitment · Mon–Sat (Sundays Off)
+                  </td>
+                  <td colspan="3" class="hidden sm:table-cell py-3.5 px-4 sm:px-5 font-bold text-midnight-950">
+                    Total Program Commitment · Mon–Sat (Sundays Off)
+                  </td>
+                  <td class="py-3.5 px-4 sm:px-5 text-right font-bold text-cobalt-700 hidden md:table-cell">
+                    88.5 hrs
+                  </td>
+                  <td class="py-3 sm:py-3.5 px-2.5 sm:px-5 text-right text-midnight-500">
+                    Full Monorepo
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Floating PPT Slide Rail (Wide Desktop) -->
+  <aside id="pptSlideRail" aria-label="Presentation Slide Navigation" class="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden min-[1420px]:flex flex-col items-center gap-1.5 px-1.5 py-2.5 rounded-2xl border backdrop-blur-md transition-colors duration-300">
+    <button type="button" onclick="stepPptSlide(-1)" title="Previous Slide (PageUp)" aria-label="Previous slide" class="ppt-rail-btn w-6 h-6 rounded-lg flex items-center justify-center">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+    </button>
+    <div id="pptSlideDots" class="flex flex-col items-center gap-2 py-1"></div>
+    <span id="pptSlideCounter" class="font-mono text-[9px] font-semibold tracking-wider text-midnight-400 select-none">01/06</span>
+    <button type="button" onclick="stepPptSlide(1)" title="Next Slide (PageDown)" aria-label="Next slide" class="ppt-rail-btn w-6 h-6 rounded-lg flex items-center justify-center">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+    </button>
+  </aside>
+
+  <!-- Compact Floating PPT Slide Bar (Laptops & Smartphones) -->
+  <div id="pptSlideCompactBar" aria-label="Mobile Presentation Slide Navigation" class="fixed bottom-3 right-3 z-40 min-[1420px]:hidden flex items-center gap-1 px-2 py-1.5 rounded-full border backdrop-blur-md transition-colors duration-300">
+    <button type="button" onclick="stepPptSlide(-1)" aria-label="Previous slide" class="ppt-rail-btn w-7 h-7 rounded-full flex items-center justify-center">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
+    </button>
+    <span id="pptCompactLabel" class="px-1.5 font-mono text-[11px] font-semibold text-midnight-800 whitespace-nowrap select-none">01/06 · Overview</span>
+    <button type="button" onclick="stepPptSlide(1)" aria-label="Next slide" class="ppt-rail-btn w-7 h-7 rounded-full flex items-center justify-center">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. MINIMAL CURRICULUM FOOTER                                          -->
+  <!-- ===================================================================== -->
+  <footer class="bg-midnight-950 text-midnight-400 border-t border-midnight-800 pt-10 pb-20 min-[1420px]:pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-display text-sm font-bold text-white">10-Week Generative AI Engineer &amp; Architect Curriculum</p>
+        <p class="mt-1 font-mono text-[11px] text-midnight-500">88.5 Total Hours · Mon–Sat (Sundays Off) · Audited Dec 2026 Stack</p>
+      </div>
+      <div class="flex flex-wrap gap-6">
+        <a href="#who-is-it-for" class="hover:text-white transition-colors">Roles &amp; Outcomes</a>
+        <a href="#skill-graph" class="hover:text-white transition-colors">Phase Map</a>
+        <a href="#curriculum-deck" class="hover:text-white transition-colors">Weekly Syllabus</a>
+        <a href="#topics-marquee" class="hover:text-white transition-colors">Core Stack</a>
+        <a href="#full-index" class="hover:text-white transition-colors">10-Week Index</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & CURRICULUM DATA                                   -->
+  <!-- ===================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------- */
+    /* A. COMPLETE 10-WEEK / 88.5-HOUR SYLLABUS DATA (REVISED CURRICULUM)    */
+    /* --------------------------------------------------------------------- */
+    const CURRICULUM_WEEKS = [
+      {
+        week: 1,
+        phaseId: 'foundations',
+        phase: 'Foundations',
+        hours: '10.0 hrs',
+        focusTitle: 'Setup, Python Essentials, FastAPI, Streamlit & Ollama',
+        milestone: 'genai-platform/ CLI, FastAPI + Streamlit + Ollama',
+        tags: ['Python 3.12', 'uv', 'FastAPI', 'Streamlit', 'Ollama', 'Pydantic'],
+        summary: 'Lock down Python 3.12 with supply-chain hygiene, master core & async Python, and wire your first FastAPI + Streamlit service running local Ollama models.',
+        learnPoints: [
+          'GenAI overview, Python 3.12 setup, Git/GitHub & uv lockfile pinning with 1-day cooldown',
+          'Core Python structures, comprehensions, typed classes, file I/O, retries & pytest',
+          'REST APIs, Postman, asyncio SSE streaming, Pydantic schemas, FastAPI, Streamlit & local Ollama',
+        ],
+        deliverables: [
+          'Initialised genai-platform/ monorepo with locked environment & tested CLI validator',
+          'Async FastAPI (/chat, /stream) backend wired to an interactive Streamlit frontend',
+          'Local open-weight LLM running via Ollama with benchmark & TTFT notes',
+        ],
+        days: [
+          { day: 'Mon', time: '1.0 hr', focus: 'GenAI overview (AI/ML/DL/GenAI, Domain Expert + GenAI, 5 AI skills, opportunities, implementation methods). Install Python 3.12, VS Code (Mac/Win), Git/GitHub link, `uv` (lockfile hashes, `==` pinning, 1-day cooldown), `.env`.', output: 'Repo initialised (`genai-platform/`) + locked env' },
+          { day: 'Tue', time: '1.0 hr', focus: 'Python core: uses, syntax, running scripts, operators, data types, `list`/`set`/`tuple`/`dict`, comprehensions for nested LLM JSON.', output: 'JSON payload parser utility' },
+          { day: 'Wed', time: '1.0 hr', focus: 'Control flow, nested `if`, loops, functions, lambdas, modules/packages, type hints, lightweight classes/OOP (clients, configs, tools).', output: 'Typed `llm_client` base class' },
+          { day: 'Thu', time: '1.5 hrs', focus: 'Error handling (`try/except`, timeouts, retries), file I/O (JSON/JSONL/CSV/Markdown), logging, `pytest` assertions + Python live assignment.', output: 'Tested CLI loader & validator (`pytest` green)' },
+          { day: 'Fri', time: '1.5 hrs', focus: 'API types, REST methods, Postman testing, `asyncio` (`async`/`await`), SSE streaming, Pydantic structured output schemas + LLM types (open/closed/cloud), API keys, benchmarks & operational knobs (tokens, context, temp, TTFT).', output: 'Postman collection, async Pydantic models & benchmark notes' },
+          { day: 'Sat', time: '4.0 hrs', weekend: true, focus: 'FastAPI backend (`/chat`, `/stream`, validation) + Streamlit components, basic UI build & assignment + Hugging Face Spaces, pulling weights, Ollama local setup & serving into FastAPI.', output: 'FastAPI + Streamlit + local Ollama wired together' },
+          { day: 'Sun', time: 'Off', focus: 'Weekly Leave', output: '—' },
+        ],
+      },
+      {
+        week: 2,
+        phaseId: 'foundations',
+        phase: 'Foundations',
+        hours: '10.0 hrs',
+        focusTitle: 'Playwright, Prompting, JSON/SCALE & LangChain Indexing',
+        milestone: 'v0.1 guarded GenAI app + LangSmith index',
+        tags: ['Playwright', 'RTCFR', 'JSON/SCALE', '.md Specs', 'LangChain 1.7.0', 'LangSmith'],
+        summary: 'Replace brittle desktop macros with async Playwright, engineer deterministic RTCFR/JSON/SCALE prompts, ship v0.1, and build your first LangSmith-traced vector index.',
+        learnPoints: [
+          'Playwright async browser automation replacing desktop PyAutoGUI scripts',
+          'System vs User prompts, RTCFR framework, Reverse/Chained prompting, JSON/SCALE & .md specs',
+          'Modern LangChain 1.7.0 ingestion, splitters, embeddings, Qdrant/FAISS & LangSmith tracing',
+        ],
+        deliverables: [
+          'Async Playwright URL scraper & versioned RTCFR / SCALE prompt library',
+          'Tagged v0.1 end-to-end GenAI app with basic input/output guardrails',
+          'Working Qdrant/FAISS semantic index traced end-to-end in LangSmith',
+        ],
+        days: [
+          { day: 'Mon', time: '1.0 hr', focus: 'Playwright browser automation (basics, first script, key functions, demo replacing desktop PyAutoGUI).', output: 'Async Playwright URL scraper module' },
+          { day: 'Tue', time: '1.0 hr', focus: 'Prompt engineering fundamentals, System vs User prompts, RTCFR framework (Role, Task, Context, Few-shot, Responses + demo/guide).', output: 'Versioned `prompts/` library using RTCFR' },
+          { day: 'Wed', time: '1.5 hrs', focus: 'Prompting tricks/tips, keywords, Reverse Prompting, Prompt Chaining, advanced prompting, Prompt Injection intro + Prompt Exam.', output: '3-step chained prompt pipeline + injection log' },
+          { day: 'Thu', time: '1.5 hrs', focus: 'JSON Prompting, SCALE framework (image & video generation specs), `.md` spec files (what/why/sample) + JSON assignment; Model integration, `Messages` structure, basic Guardrails & Evaluation checks.', output: 'Validated `.md` agent spec, SCALE pack & guarded provider wrapper' },
+          { day: 'Fri', time: '1.5 hrs', focus: 'LangChain (`1.7.0`) ecosystem & components (modern LCEL/SDKs, no legacy chains), data ingestion, text splitters, embeddings, vector geometry, Qdrant/FAISS, retrievers & LangSmith tracing.', output: 'Working semantic index with LangSmith traces' },
+          { day: 'Sat', time: '3.5 hrs', weekend: true, focus: 'Wire Playwright + FastAPI + Streamlit + Ollama/API + RTCFR/JSON + basic guards + LangSmith semantic index into your first end-to-end GenAI app.', output: 'Tagged `v0.1` basic GenAI app + LangSmith index' },
+          { day: 'Sun', time: 'Off', focus: 'Weekly Leave', output: '—' },
+        ],
+      },
+      {
+        week: 3,
+        phaseId: 'retrieval',
+        phase: 'Retrieval',
+        hours: '10.0 hrs',
+        focusTitle: 'Production RAG, Graph/Multimodal RAG, Docker & n8n',
+        milestone: 'v0.2 Hybrid + Neo4j KG + Multimodal RAG + Docker n8n',
+        tags: ['Hybrid RAG', 'BM25 + ReRank', 'Self/CRAG', 'Neo4j Aura DB', 'Multimodal RAG', 'Docker', 'n8n'],
+        summary: 'Upgrade naive vector search into enterprise-grade Hybrid, Self/Corrective, Neo4j Knowledge Graph, and Multimodal RAG, then spin up Docker and self-hosted n8n.',
+        learnPoints: [
+          'BM25 + dense hybrid search, cross-encoder re-ranking, strict citations & "I don\'t know" fallbacks',
+          'Self-RAG, Corrective RAG (CRAG), Fusion RAG, Multimodal PDF/chart parsing & Neo4j + NetworkX KG RAG',
+          'Docker installation (Mac/Win), containerised Playwright scraping & self-hosting n8n',
+        ],
+        deliverables: [
+          'Cited /rag FastAPI endpoint outperforming dense-only retrieval with LangSmith trace URLs',
+          'Combined Vector + Neo4j Graph + Multimodal RAG release (v0.2)',
+          'Containerised Playwright scraper + locally running Docker n8n instance',
+        ],
+        days: [
+          { day: 'Mon', time: '1.0 hr', focus: 'RAG types & architecture, BM25 + dense hybrid search, cross-encoder re-ranking, citation grounding & "I don\'t know" fallback.', output: 'Hybrid + re-ranked retriever beating dense baseline' },
+          { day: 'Tue', time: '1.0 hr', focus: 'Self-RAG, Corrective RAG (CRAG), and Fusion RAG (query expansion & multi-query fusion).', output: 'CRAG / Fusion RAG module with grading' },
+          { day: 'Wed', time: '1.5 hrs', focus: 'Standard RAG Demo + RAG Demo with LangSmith + RAG Live Assignment build.', output: 'Cited `/rag` FastAPI endpoint + trace URLs' },
+          { day: 'Thu', time: '1.5 hrs', focus: 'Knowledge Graph intro & KG RAG pipeline design (entity/relation extraction, graph + vector fusion) + Multimodal RAG (PDF tables, charts, images) & Guardrails/Evals demo.', output: 'Entity extraction script + multimodal parser & guardrail check' },
+          { day: 'Fri', time: '1.5 hrs', focus: 'Automation agenda, UI automation & web scraping (Playwright-backed), Docker install (Mac/Win) + self-hosting n8n via Docker.', output: 'Dockerised Playwright scraper + self-hosted n8n' },
+          { day: 'Sat', time: '3.5 hrs', weekend: true, focus: 'Hands-on Neo4j Aura DB + NetworkX KG RAG lab wired into your `/rag` endpoint for multi-hop queries + end-to-end Vector, Graph & Multimodal RAG integration.', output: 'Combined Vector + Graph + Multimodal RAG (`v0.2`)' },
+          { day: 'Sun', time: 'Off', focus: 'Weekly Leave', output: '—' },
+        ],
+      },
+      {
+        week: 4,
+        phaseId: 'automation',
+        phase: 'Automation',
+        hours: '10.5 hrs',
+        focusTitle: 'AI Automation, n8n ETL, OAuth 2.0 & n8n MCP Agents',
+        milestone: 'Python/n8n ETL, OAuth2 alerts & n8n MCP web app',
+        tags: ['n8n ETL', 'Webhooks', 'OAuth 2.0', 'Gmail/Slack/Telegram', 'n8n Agents', 'Instance MCP'],
+        summary: 'Connect AI pipelines to real business systems via webhooks, Python/n8n ETL, OAuth 2.0 authentication, multi-tool n8n agents, and Instance-level MCP with HITL.',
+        learnPoints: [
+          'n8n node architecture, HTTP vs Webhook triggers & paired Python + n8n ETL pipelines',
+          'Authentication vs Authorization, API keys, Bearer tokens & OAuth 2.0 across Gmail, Telegram & Slack',
+          '15-min "What is MCP?" primer, n8n Instance-level MCP, HITL approvals & n8n web apps',
+        ],
+        deliverables: [
+          'Authenticated Python + n8n ETL pipeline & multi-channel OAuth 2.0 alert flows',
+          'Working n8n Gmail multi-tool agent & Amazon Research Agent workflow',
+          'Deployed n8n web app calling external tools via Instance-level MCP with HITL',
+        ],
+        days: [
+          { day: 'Mon', time: '1.0 hr', focus: 'Automation vs AI automation, types, platforms, n8n editor tour, node types full overview, HTTP vs Webhook nodes.', output: 'Webhook-triggered n8n flow calling FastAPI' },
+          { day: 'Tue', time: '1.0 hr', focus: 'ETL AI Automation in both n8n and Python (+ n8n demo).', output: 'Working Python + n8n ETL ingestion pipeline' },
+          { day: 'Wed', time: '1.5 hrs', focus: 'Authentication vs Authorization, HTTP node deep dive, API keys, tokens & OAuth 2.0, API AI automation in Python.', output: 'Authenticated OAuth2 / Bearer-token Python client' },
+          { day: 'Thu', time: '1.5 hrs', focus: 'AI Agent intro & architecture, Basic Gmail Agent, multi-tool AI agents, Amazon Research Agent (n8n demo) & Build Jarvis walkthrough.', output: 'n8n Gmail multi-tool & Amazon Research agents' },
+          { day: 'Fri', time: '1.5 hrs', focus: '15-min "What is MCP?" primer → MCP in n8n (incl. Instance-level MCP), multi-AI-agent n8n workflow & HITL approval node.', output: 'Multi-agent n8n MCP workflow with HITL gate' },
+          { day: 'Sat', time: '4.0 hrs', weekend: true, focus: 'OAuth2 & webhook integration lab (Gmail, Telegram, Slack + Custom GPT, Anthropic API node inside n8n) + Build Web App with n8n calling MCP tools.', output: 'Live multi-channel alerts + deployed n8n MCP web app' },
+          { day: 'Sun', time: 'Off', focus: 'Weekly Leave', output: '—' },
+        ],
+      },
+      {
+        week: 5,
+        phaseId: 'agents',
+        phase: 'Agents',
+        hours: '10.5 hrs',
+        focusTitle: 'Core Agents, LangGraph State Machines & CrewAI',
+        milestone: 'v0.3 LangGraph HITL agent + CrewAI Buildathon',
+        tags: ['ReAct Loop', 'LangGraph 1.3.4', 'Checkpointing', 'HITL', 'CrewAI 1.15.52', 'CrewAI Flows'],
+        summary: 'Engineer deterministic, resumable state-machine agents with LangGraph and role-based multi-step workflows with CrewAI Flows and Crews.',
+        learnPoints: [
+          'Pure-Python ReAct loops, reliable tool calling & deterministic workflow vs autonomous agent trade-offs',
+          'LangGraph 1.3.4 typed state, conditional edges, cycles, checkpointing, memory & HITL interrupts',
+          'CrewAI 1.15.52 Crews + event-driven Flows (@start, @listen, @router), custom tools & RAG memory',
+        ],
+        deliverables: [
+          'Pure-Python ReAct agent + persistent LangGraph research-and-verify workflow',
+          'Approval-gated HITL LangGraph agent wired into FastAPI (v0.3)',
+          'Multi-tool CrewAI Flow, Blog Team, Research Assistant & Weekly Buildathon',
+        ],
+        days: [
+          { day: 'Mon', time: '1.0 hr', focus: 'Agentic AI foundations: ReAct loop, reliable tool calling, deterministic workflow vs autonomous agent trade-offs.', output: 'Pure-Python ReAct loop with Pydantic tool schemas' },
+          { day: 'Tue', time: '1.0 hr', focus: 'LangGraph (`1.3.4`) core: typed state, nodes, edges, conditional branching, cycles, tool-call routing.', output: 'Stateful LangGraph research-and-verify graph' },
+          { day: 'Wed', time: '1.5 hrs', focus: 'LangGraph persistence & memory: checkpointing, short-term thread state vs long-term memory, replay.', output: 'Persistent agent resuming cleanly after restart' },
+          { day: 'Thu', time: '1.5 hrs', focus: 'LangGraph reliability: Human-in-the-Loop (HITL) interrupts/approval gates for irreversible actions, retry edges.', output: 'Approval-gated agent wired into FastAPI (`v0.3`)' },
+          { day: 'Fri', time: '1.5 hrs', focus: 'CrewAI (`1.15.52`) intro, architecture, setup, LLM integration, agents (roles/goals/backstory), tasks, process types & CrewAI Flows (`@start`, `@listen`, `@router`).', output: '2-agent CrewAI prototype + Flow scaffold' },
+          { day: 'Sat', time: '4.0 hrs', weekend: true, focus: 'CrewAI multi-step Crews, custom Python/web/doc tools, ST/LT memory, RAG, Vector DB, HITL & debugging + Research Assistant, Blog Team App, Live Assignment & Weekly Buildathon.', output: 'Multi-tool CrewAI Flow + Blog Team & Research Assistant' },
+          { day: 'Sun', time: 'Off', focus: 'Weekly Leave', output: '—' },
+        ],
+      },
+      {
+        week: 6,
+        phaseId: 'multi-agent',
+        phase: 'Multi-Agent',
+        hours: '10.0 hrs',
+        focusTitle: 'AutoGen → MAF 1.0, Hermes v1.0.7, Custom MCP & Claude',
+        milestone: 'v0.4 AI Interviewer + custom MCP + Claude Code',
+        tags: ['MAF 1.28.0', 'AutoGen Legacy', 'Hermes v1.0.7', 'SKILL.md', 'MCP 2026-07-28', 'Claude Code'],
+        summary: 'Transition from archived AutoGen to Microsoft Agent Framework 1.28.0, build Hermes Agent v1.0.7 skills, wire Claude Code + n8n MCP, and ship a custom stateless MCP server.',
+        learnPoints: [
+          'Legacy AutoGen review + clean production builds on Microsoft Agent Framework (agent-framework-core==1.28.0)',
+          'Hermes Agent v1.0.7 internals, 4 core files, portable SKILL.md skills & content-creation connectors',
+          'Context engineering, Claude Code (native installer, CLAUDE.md, n8n MCP) & stateless MCP 2026-07-28',
+        ],
+        deliverables: [
+          'Local Hermes Agent v1.0.7 with custom skill + Claude Code wired to repo & n8n',
+          'Monorepo custom stateless MCP server/client (server/discover, MRTR confirmations)',
+          'Runnable AI Interviewer in MAF 1.0 + verified end-to-end MCP server (v0.4)',
+        ],
+        days: [
+          { day: 'Mon', time: '1.0 hr', focus: 'AutoGen (archived Nov 2026 concepts & legacy review): LLM config, messages, tools, memory, Teams, termination, state, HITL & reading docs.', output: 'Concept notes + legacy AutoGen pattern reference' },
+          { day: 'Tue', time: '1.5 hrs', focus: 'Microsoft Agent Framework (`agent-framework-core==1.28.0`, selective install): agents, custom Python tools, web search, memory, multi-agent teams, termination & HITL.', output: 'Clean MAF 1.0 multi-agent team prototype' },
+          { day: 'Wed', time: '1.5 hrs', focus: 'Hermes Agent `v1.0.7`: internals, docs, architecture, dataflow, directory structure, setup cost, installation, 4 core files, portable `SKILL.md` skills, connectors & content-creation workflow.', output: 'Local Hermes Agent `v1.0.7` + custom content/research skill' },
+          { day: 'Thu', time: '1.5 hrs', focus: 'Context engineering (token budgeting, compaction), multi-agent topologies, AI-Assisted vs Agentic-Assisted dev, Claude Code (native installer, `CLAUDE.md`) + Claude n8n MCP connector.', output: 'Context-compaction helper + Claude Code wired to repo & n8n' },
+          { day: 'Fri', time: '1.5 hrs', focus: 'Custom stateless MCP server/client architecture & build (`2026-07-28` spec: `server/discover`, MRTR confirmations).', output: 'Monorepo custom stateless MCP server/client' },
+          { day: 'Sat', time: '3.0 hrs', weekend: true, focus: 'Build the AI Interviewer Project in MAF 1.0 with MCP tool connection + live assignment & end-to-end MCP verification.', output: 'Runnable AI Interviewer + verified MCP server (`v0.4`)' },
+          { day: 'Sun', time: 'Off', focus: 'Weekly Leave', output: '—' },
+        ],
+      },
+      {
+        week: 7,
+        phaseId: 'quality',
+        phase: 'Quality',
+        hours: '3.5 hrs',
+        focusTitle: 'AI Eval Strategy, Deterministic Graders & LangSmith Tracing',
+        milestone: 'v0.5 Deterministic eval runner + LangSmith dashboard',
+        tags: ['Eval Strategy', 'Failure Taxonomies', 'Deterministic Graders', 'LangSmith Tracing', 'Cost Dashboards'],
+        summary: 'Separate retrieval quality, generation faithfulness, and tool-call accuracy; write fast deterministic Python graders; and wire live LangSmith trace and cost dashboards.',
+        learnPoints: [
+          'Evaluation strategy separating retrieval quality, generation faithfulness & tool-call accuracy',
+          'Fast deterministic Python graders: schema validation, citation checks, latency/cost ceilings & tool-arg matches',
+          'Live LangSmith observability tracing, cost dashboards, alerts & Thu–Sat applied project sprint',
+        ],
+        deliverables: [
+          '1-page eval rubric mapped to real retrieval, faithfulness & tool-call failure modes',
+          'Fast local deterministic Python eval runner validating schemas, citations & cost ceilings',
+          'Live LangSmith trace & cost dashboard (v0.5) + Thu–Sat project build',
+        ],
+        days: [
+          { day: 'Mon', time: '1.0 hr', focus: 'Evaluation strategy: separating retrieval quality, generation faithfulness, and tool-call accuracy; failure taxonomies.', output: '1-page eval rubric mapped to real failure modes' },
+          { day: 'Tue', time: '1.0 hr', focus: 'Deterministic Python graders: schema validation, citation checks, latency/cost ceilings, exact tool-arg matches.', output: 'Fast local deterministic eval runner' },
+          { day: 'Wed', time: '1.5 hrs', focus: 'Observability: LangSmith tracing, cost dashboards & alerts.', output: 'Live LangSmith trace & cost dashboard (`v0.5`)' },
+          { day: 'Thu–Sat', time: 'Project', weekend: true, focus: 'Project', output: '—' },
+          { day: 'Sun', time: 'Off', focus: 'Weekly Leave', output: '—' },
+        ],
+      },
+      {
+        week: 8,
+        phaseId: 'customisation',
+        phase: 'Customisation',
+        hours: '11.0 hrs',
+        focusTitle: 'LoRA/QLoRA Fine-Tuning, SLM Distillation & FastAPI Serving',
+        milestone: 'v0.6 Fine-tuned LLM + distilled SLM behind FastAPI',
+        tags: ['LoRA / QLoRA', 'Instruction Datasets', 'SLM Distillation', 'Layer Dropping', 'FastAPI Serving', 'Cloud GPU'],
+        summary: 'Know when fine-tuning beats RAG, train and merge 1B–3B LoRA/QLoRA weights on cloud GPUs, distil layer-dropped SLMs, and serve both via FastAPI.',
+        learnPoints: [
+          'Prompting vs RAG vs Fine-Tuning matrix, instruction dataset prep, tokenisation & chat templates',
+          'LoRA & QLoRA config (rank, alpha, target modules), overfitting signals, adapter eval & weight merging',
+          'Teacher-student SLM knowledge distillation, layer dropping & serving fine-tuned + distilled models via FastAPI',
+        ],
+        deliverables: [
+          'FT decision note, verified cloud GPU notebook & clean train/val JSONL formatted with chat templates',
+          'Merged fine-tuned 1B–3B weights + teacher-labelled dataset & layer-drop distillation script',
+          'Fine-tuned LLM + distilled SLM FastAPI endpoints & trade-off log (v0.6)',
+        ],
+        days: [
+          { day: 'Mon', time: '1.0 hr', focus: 'Prompting vs RAG vs Fine-Tuning matrix, LLM training pipeline, FT types, cloud NVIDIA GPU setup, choosing base model.', output: 'FT decision note + verified GPU notebook env' },
+          { day: 'Tue', time: '1.5 hrs', focus: 'Understanding & preparing datasets (instruction format), tokenisation & chat templates.', output: 'Clean train/val JSONL formatted with chat template' },
+          { day: 'Wed', time: '1.5 hrs', focus: 'LoRA & QLoRA config (rank, alpha, target modules), dry run, monitoring & overfitting signals, adapter evaluation protocol & merging LoRA adapters.', output: 'Parameterised LoRA/QLoRA notebook + base vs FT eval script' },
+          { day: 'Thu', time: '1.5 hrs', focus: 'SLM building: teacher & student models, knowledge distillation concepts, distillation data prep & layer dropping strategy.', output: 'Teacher-labelled dataset + layer-drop script' },
+          { day: 'Fri', time: '1.5 hrs', focus: 'Hands-on QLoRA Lab Part 1 (cloud GPU): train 1B–3B model, check overfitting & merge LoRA weights.', output: 'Merged fine-tuned 1B–3B weights' },
+          { day: 'Sat', time: '4.0 hrs', weekend: true, focus: 'Hands-on QLoRA Lab Part 2 (evaluate & serve via FastAPI) + Hands-on SLM Distillation Lab (cloud GPU): drop layers, run distillation loop, evaluate student vs teacher, save/run small model & serve via FastAPI.', output: 'Fine-tuned LLM + distilled SLM FastAPI endpoints & trade-off log (`v0.6`)' },
+          { day: 'Sun', time: 'Off', focus: 'Weekly Leave', output: '—' },
+        ],
+      },
+      {
+        week: 9,
+        phaseId: 'architecture',
+        phase: 'Architecture',
+        hours: '3.0 hrs',
+        focusTitle: 'Guardrails, Privacy, Resilience & Enterprise Governance',
+        milestone: 'v0.7 Guardrail middleware, failover & governance checklist',
+        tags: ['Guardrails & PII', 'Circuit Breakers', 'Provider Failover', 'Parallel Tool Calls', 'RBAC & Governance'],
+        summary: 'Harden FastAPI with PII/policy guardrail middleware, wire parallel tool calls and circuit-breaker provider failover, and complete your RBAC & governance checklist.',
+        learnPoints: [
+          'Guardrails & privacy: PII detection/redaction, toxicity/policy filters, strict output limits & audit logging',
+          'Production resilience: parallel tool calls, circuit breakers & provider failover wrappers',
+          'Enterprise governance: RBAC, data residency, human oversight, compliance & Thu–Sat applied project sprint',
+        ],
+        deliverables: [
+          'Reusable FastAPI guardrail middleware enforcing PII redaction, policy filters & audit logs',
+          'Resilient provider failover wrapper with circuit breakers & parallel tool execution',
+          'Governance & RBAC checklist for capstone (v0.7) + Thu–Sat project build',
+        ],
+        days: [
+          { day: 'Mon', time: '1.0 hr', focus: 'Guardrails & privacy: PII detection/redaction, toxicity/policy filters, strict output limits, audit logging.', output: 'Reusable FastAPI guardrail middleware' },
+          { day: 'Tue', time: '1.0 hr', focus: 'Production resilience: parallel tool calls, circuit breakers & provider failover.', output: 'Resilient provider failover wrapper' },
+          { day: 'Wed', time: '1.0 hr', focus: 'Enterprise governance: RBAC, data residency, human oversight & compliance.', output: 'Governance & RBAC checklist for capstone (`v0.7`)' },
+          { day: 'Thu–Sat', time: 'Project', weekend: true, focus: 'Project', output: '—' },
+          { day: 'Sun', time: 'Off', focus: 'Weekly Leave', output: '—' },
+        ],
+      },
+      {
+        week: 10,
+        phaseId: 'capstone',
+        phase: 'Capstone',
+        hours: '10.0 hrs',
+        focusTitle: 'End-to-End Unification, Deployment & Design Defence',
+        milestone: 'v1.0 Live deployed system + metric-backed defence',
+        tags: ['End-to-End Integration', 'Guardrails & Traces', 'Live Deploy', 'Benchmarks', 'Design Defence'],
+        summary: 'Unify every module inside genai-platform/ with zero new frameworks, deploy containerised stack + UI, run RAG benchmarks, and defend your architecture.',
+        learnPoints: [
+          'Freezing capstone scope & checking FastAPI + Hybrid/Graph RAG + LangGraph + custom MCP + HITL',
+          'Verifying failover, PII/injection middleware, LangSmith tracing, deterministic evals & containerised deploy',
+          'Benchmarking dense vs hybrid/graph RAG and delivering a 5-slide architecture deck & 5-minute demo',
+        ],
+        deliverables: [
+          'End-to-end backend passing smoke tests with verified guardrails, failover & LangSmith traces',
+          'Live staging/public URL running containerised stack + clean Streamlit/n8n UI & README',
+          'Measured before-and-after RAG metrics table + published v1.0 capstone & design defence',
+        ],
+        days: [
+          { day: 'Mon', time: '1.0 hr', focus: 'Freeze capstone scope & system diagram using existing monorepo modules (zero new frameworks).', output: 'Final capstone spec & architecture diagram' },
+          { day: 'Tue', time: '1.5 hrs', focus: 'Core backend check: FastAPI + Hybrid/Graph RAG + LangGraph state machine + custom MCP server + HITL gate.', output: 'End-to-end backend passing smoke tests' },
+          { day: 'Wed', time: '1.5 hrs', focus: 'Model & automation layer (FastAPI endpoints, failover, optional n8n/Hermes trigger) + Security & tracing verification (PII/injection middleware, LangSmith tracing & deterministic evals).', output: 'Resilient workflow + verified guardrails & LangSmith traces' },
+          { day: 'Thu', time: '1.5 hrs', focus: 'Deploy containerised stack + clean Streamlit/n8n UI + reproducible `README.md` setup guide.', output: 'Live staging/public URL + clean README' },
+          { day: 'Fri', time: '1.5 hrs', focus: 'Run latency & accuracy benchmarks comparing baselines (dense vs hybrid/graph RAG).', output: 'Measured before-and-after metrics table' },
+          { day: 'Sat', time: '3.0 hrs', weekend: true, focus: 'Build 5-slide architecture deck, record a 5-minute demo defending every trade-off (accuracy, latency, failure modes, security) + mock interview drill.', output: 'Published `v1.0` portfolio capstone + design defence' },
+          { day: 'Sun', time: 'Off', focus: 'Weekly Leave', output: '—' },
+        ],
+      },
+    ];
+
+    /* --------------------------------------------------------------------- */
+    /* B1. 9-PHASE ARCHITECTURAL MAP DATA                                    */
+    /* --------------------------------------------------------------------- */
+    const PHASES = [
+      { id: 'foundations', num: '01', name: 'Foundations', weeks: [1, 2], output: 'v0.1 Guarded GenAI App + LangSmith Index', desc: 'Establish clean Python 3.12 packaging, async streaming APIs, Playwright scraping, RTCFR/SCALE prompting, and semantic vector indexing.' },
+      { id: 'retrieval', num: '02', name: 'Retrieval', weeks: [3], output: 'v0.2 Hybrid + Neo4j KG + Multimodal RAG + Docker n8n', desc: 'Move beyond naive top-k vectors into BM25 + cross-encoder re-ranking, Self/CRAG/Fusion RAG, Neo4j multi-hop graphs, and multimodal parsing.' },
+      { id: 'automation', num: '03', name: 'Automation', weeks: [4], output: 'Python/n8n ETL, OAuth2 Alerts & n8n MCP Web App', desc: 'Connect LLMs to live operational tools using self-hosted Docker n8n, webhooks, OAuth 2.0 integrations, and Instance-level MCP.' },
+      { id: 'agents', num: '04', name: 'Agents', weeks: [5], output: 'v0.3 LangGraph HITL Agent + CrewAI Buildathon', desc: 'Build deterministic, checkpointed LangGraph state machines with Human-in-the-Loop gates alongside event-driven CrewAI Flows.' },
+      { id: 'multi-agent', num: '05', name: 'Multi-Agent', weeks: [6], output: 'v0.4 AI Interviewer + Custom MCP + Claude Code', desc: 'Adopt Microsoft Agent Framework 1.28.0, build Hermes Agent v1.0.7 skills, wire Claude Code + n8n MCP, and ship a custom stateless MCP server.' },
+      { id: 'quality', num: '06', name: 'Quality', weeks: [7], output: 'v0.5 Deterministic Eval Runner + LangSmith Dashboard', desc: 'Guarantee reliability with failure taxonomies, fast deterministic Python graders, and live LangSmith trace and cost dashboards.' },
+      { id: 'customisation', num: '07', name: 'Customisation', weeks: [8], output: 'v0.6 Fine-Tuned LLM + Distilled SLM Behind FastAPI', desc: 'Train 1B–3B LoRA/QLoRA adapters on cloud GPUs, distil smaller student models via layer dropping, and serve both via FastAPI.' },
+      { id: 'architecture', num: '08', name: 'Architecture', weeks: [9], output: 'v0.7 Guardrail Middleware, Failover & Governance Checklist', desc: 'Harden FastAPI with PII/policy guardrail middleware, wire circuit-breaker provider failover, and complete enterprise RBAC & governance checks.' },
+      { id: 'capstone', num: '09', name: 'Capstone', weeks: [10], output: 'v1.0 Live Deployed System + Metric-Backed Defence', desc: 'Unify every week into one live deployed platform verified by guardrails and deterministic evals, defended with measured RAG benchmarks.' },
+    ];
+
+    /* --------------------------------------------------------------------- */
+    /* B2. WHO IS THIS COURSE FOR & WHAT YOU WILL BECOME — SCROLL WHEEL DATA */
+    /* --------------------------------------------------------------------- */
+    const WHEEL_STAGES = [
+      {
+        id: 'beginners',
+        group: 'for',
+        pill: 'Beginners',
+        rim: 'Beginners',
+        eyebrow: 'WHO THIS IS FOR',
+        title: 'Beginners',
+        sub: 'Zero to production AI builder',
+        meta: 'Weeks 1–10 · Guided Ramp',
+        summary: 'Start cleanly in Week 1 with Python 3.12 setup, FastAPI, Streamlit, and local Ollama, then step through RAG, n8n, LangGraph, Evals, and a live v1.0 capstone.',
+      },
+      {
+        id: 'software-developers',
+        group: 'for',
+        pill: 'Software Developers',
+        rim: 'Software Devs',
+        eyebrow: 'WHO THIS IS FOR',
+        title: 'Software Developers',
+        sub: 'Add production AI to your stack',
+        meta: 'Weeks 1–10 · Engineering Track',
+        summary: 'Skip textbook ML theory and plug straight into async streaming APIs, Neo4j Graph RAG, stateful LangGraph/MAF 1.0 agents, deterministic evals, and resilient FastAPI architecture.',
+      },
+      {
+        id: 'freelancers',
+        group: 'for',
+        pill: 'Freelancers',
+        rim: 'Freelancers',
+        eyebrow: 'WHO THIS IS FOR',
+        title: 'Freelancers',
+        sub: 'Ship complete client AI systems',
+        meta: 'Weeks 1–10 · Delivery Track',
+        summary: 'Package end-to-end client deliverables—Playwright scrapers, self-hosted Docker n8n OAuth 2.0 automations, cited private-doc RAG, and guardrailed FastAPI apps.',
+      },
+      {
+        id: 'genai-architect',
+        group: 'become',
+        pill: 'GenAI Architect / Engineer',
+        rim: 'GenAI Architect',
+        eyebrow: 'YOU BECOME',
+        title: 'GenAI Architect / Engineer',
+        sub: 'Design, evaluate & scale LLMs',
+        meta: 'RAG · Agents · QLoRA · Guardrails',
+        summary: 'Architect full-stack LLM platforms using Hybrid & Graph RAG, LangGraph & MCP, QLoRA/SLM serving behind FastAPI, PII guardrails, and circuit-breaker failover.',
+      },
+      {
+        id: 'fde',
+        group: 'become',
+        pill: 'FDE',
+        rim: 'FDE',
+        eyebrow: 'YOU BECOME',
+        title: 'FDE',
+        sub: 'Forward Deployed Engineer',
+        meta: 'n8n · OAuth 2.0 · MCP · HITL · Deploy',
+        summary: 'Embed directly into operational workflows and ship reliable AI fast—integrating OAuth 2.0 APIs, n8n ETL, custom MCP tool servers, HITL approvals, and evals.',
+      },
+      {
+        id: 'ai-assisted-sde',
+        group: 'become',
+        pill: 'AI-Assisted SDE',
+        rim: 'AI-Assisted SDE',
+        eyebrow: 'YOU BECOME',
+        title: 'AI-Assisted SDE',
+        sub: 'Agentic coding & eval-verified shipping',
+        meta: 'Claude Code · Hermes · LangSmith · Graders',
+        summary: 'Multiply software engineering velocity with Claude Code, Hermes v1.0.7 skills, context engineering, LangSmith tracing, and deterministic Python graders.',
+      },
+    ];
+
+    /* --------------------------------------------------------------------- */
+    /* B3. CORE STACK MARQUEE PILLS (LINKED TO WEEKS)                        */
+    /* --------------------------------------------------------------------- */
+    const MARQUEE_ROW_1 = [
+      { label: 'Python 3.12 + uv', week: 1 },
+      { label: 'FastAPI Streaming', week: 1 },
+      { label: 'Streamlit UI', week: 1 },
+      { label: 'Ollama Local LLMs', week: 1 },
+      { label: 'Playwright Automation', week: 2 },
+      { label: 'RTCFR & SCALE Prompts', week: 2 },
+      { label: 'LangChain 1.7.0', week: 2 },
+      { label: 'BM25 + Cross-Encoder', week: 3 },
+      { label: 'Self / Corrective RAG', week: 3 },
+      { label: 'Neo4j Aura KG RAG', week: 3 },
+      { label: 'Multimodal RAG', week: 3 },
+      { label: 'Docker & n8n Self-Host', week: 3 },
+      { label: 'OAuth 2.0 & ETL', week: 4 },
+    ];
+
+    const MARQUEE_ROW_2 = [
+      { label: 'n8n Instance MCP', week: 4 },
+      { label: 'LangGraph 1.3.4 HITL', week: 5 },
+      { label: 'CrewAI 1.15.52 Flows', week: 5 },
+      { label: 'MAF 1.28.0', week: 6 },
+      { label: 'Hermes v1.0.7 + SKILL.md', week: 6 },
+      { label: 'MCP 2026-07-28 Stateless', week: 6 },
+      { label: 'Claude Code + CLAUDE.md', week: 6 },
+      { label: 'Deterministic Graders', week: 7 },
+      { label: 'LangSmith Trace & Cost', week: 7 },
+      { label: 'LoRA / QLoRA Fine-Tuning', week: 8 },
+      { label: 'SLM Layer-Drop Distillation', week: 8 },
+      { label: 'FastAPI Model Serving', week: 8 },
+      { label: 'Guardrails & PII Redaction', week: 9 },
+      { label: 'Circuit Breakers & RBAC', week: 9 },
+      { label: 'Capstone Design Defence', week: 10 },
+    ];
+
+    /* --------------------------------------------------------------------- */
+    /* C. APPLICATION STATE                                                  */
+    /* --------------------------------------------------------------------- */
+    let activeWheelStage = -1;
+    let currentWheelAngle = 0;
+    let targetWheelAngle = 0;
+    let wheelRafId = null;
+    let activePhaseId = 'foundations';
+    let activeWeekNum = 1;
+    let activeDeckMode = 'deck';
+    let indexFilterPhase = 'All';
+    let autoPlayTimer = null;
+    let wheelScrollLockUntil = 0;
+    let phaseScrollLockUntil = 0;
+    let deckScrollLockUntil = 0;
+    let lastHighlightedIndexWeek = -1;
+    const openIndexWeeks = new Set();
+
+    /* Utility: format backticks into styled inline code chips */
+    function formatInlineCode(text) {
+      return text.replace(/`([^`]+)`/g, '<code class="syllabus-code">$1</code>');
+    }
+
+    /* Mobile nav helpers */
+    function toggleMobileMenu() {
+      const el = document.getElementById('mobileMenu');
+      if (el) el.classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      const el = document.getElementById('mobileMenu');
+      if (el) el.classList.add('hidden');
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* D0. OUTSKILL SCROLL-DRIVEN RADIAL WHEEL (ROLES & OUTCOMES)            */
+    /* --------------------------------------------------------------------- */
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = (angleDeg * Math.PI) / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad),
+      };
+    }
+
+    function describeAnnularWedge(cx, cy, rInner, rOuter, startAngle, endAngle) {
+      const outerStart = polarToCartesian(cx, cy, rOuter, startAngle);
+      const outerEnd = polarToCartesian(cx, cy, rOuter, endAngle);
+      const innerEnd = polarToCartesian(cx, cy, rInner, endAngle);
+      const innerStart = polarToCartesian(cx, cy, rInner, startAngle);
+      const largeArc = endAngle - startAngle <= 180 ? '0' : '1';
+
+      return [
+        `M ${outerStart.x.toFixed(2)} ${outerStart.y.toFixed(2)}`,
+        `A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${outerEnd.x.toFixed(2)} ${outerEnd.y.toFixed(2)}`,
+        `L ${innerEnd.x.toFixed(2)} ${innerEnd.y.toFixed(2)}`,
+        `A ${rInner} ${rInner} 0 ${largeArc} 0 ${innerStart.x.toFixed(2)} ${innerStart.y.toFixed(2)}`,
+        'Z',
+      ].join(' ');
+    }
+
+    function describeTextArc(cx, cy, r, startAngle, endAngle, flipForBottom) {
+      if (flipForBottom) {
+        const start = polarToCartesian(cx, cy, r, endAngle);
+        const end = polarToCartesian(cx, cy, r, startAngle);
+        return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 0 0 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+      }
+      const start = polarToCartesian(cx, cy, r, startAngle);
+      const end = polarToCartesian(cx, cy, r, endAngle);
+      return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 0 1 ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
+    }
+
+    function buildAudienceWheelGeometry() {
+      const wedgesGroup = document.getElementById('wheelWedgesGroup');
+      const labelsGroup = document.getElementById('wheelLabelsGroup');
+      const svgDefs = document.getElementById('wheelSvgDefs');
+      const sweepWedgePath = document.getElementById('wheelSweepWedgePath');
+      if (!wedgesGroup || !labelsGroup || !svgDefs) return;
+
+      const cx = 280;
+      const cy = 280;
+      const rIn = 148;
+      const rOut = 232;
+      const gapDeg = 1.4;
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const xlinkNS = 'http://www.w3.org/1999/xlink';
+
+      if (sweepWedgePath) {
+        sweepWedgePath.setAttribute('d', describeAnnularWedge(cx, cy, rIn, rOut, -90 + 0.4, -30 - gapDeg));
+      }
+
+      svgDefs.querySelectorAll('path[data-wheel-arc="true"]').forEach((el) => el.remove());
+      wedgesGroup.innerHTML = '';
+      labelsGroup.innerHTML = '';
+
+      WHEEL_STAGES.forEach((stage, i) => {
+        const baseStart = -90 + i * 60;
+        const baseEnd = baseStart + 60;
+        const startAngle = baseStart + gapDeg;
+        const endAngle = baseEnd - gapDeg;
+        const midAngle = (baseStart + baseEnd) / 2;
+        const isBottomArc = midAngle > 20 && midAngle < 160;
+
+        const wedge = document.createElementNS(svgNS, 'path');
+        wedge.setAttribute('d', describeAnnularWedge(cx, cy, rIn, rOut, startAngle, endAngle));
+        wedge.setAttribute('class', 'wheel-wedge');
+        wedge.setAttribute('data-stage', String(i));
+        wedge.setAttribute('fill', i % 2 === 0 ? 'url(#idleWedgeDark)' : 'url(#idleWedgeAlt)');
+        wedge.setAttribute('stroke', '#1B2744');
+        wedge.setAttribute('stroke-width', '1');
+        wedge.addEventListener('click', () => scrollToWheelStage(i));
+        wedgesGroup.appendChild(wedge);
+
+        const arcPath = document.createElementNS(svgNS, 'path');
+        const textRadius = isBottomArc ? 256 : 248;
+        arcPath.setAttribute('id', `wheelRimArc-${i}`);
+        arcPath.setAttribute('data-wheel-arc', 'true');
+        arcPath.setAttribute('d', describeTextArc(cx, cy, textRadius, baseStart + 2, baseEnd - 2, isBottomArc));
+        arcPath.setAttribute('fill', 'none');
+        svgDefs.appendChild(arcPath);
+
+        const textEl = document.createElementNS(svgNS, 'text');
+        textEl.setAttribute('class', 'wheel-rim-label font-sans text-[13.5px] font-medium tracking-wide');
+        textEl.setAttribute('data-stage-label', String(i));
+        textEl.setAttribute('fill', '#647496');
+        textEl.addEventListener('click', () => scrollToWheelStage(i));
+
+        const textPath = document.createElementNS(svgNS, 'textPath');
+        textPath.setAttribute('href', `#wheelRimArc-${i}`);
+        textPath.setAttributeNS(xlinkNS, 'xlink:href', `#wheelRimArc-${i}`);
+        textPath.setAttribute('startOffset', '50%');
+        textPath.setAttribute('text-anchor', 'middle');
+        textPath.textContent = stage.rim;
+        textEl.appendChild(textPath);
+        labelsGroup.appendChild(textEl);
+      });
+    }
+
+    let wheelPillEls = [];
+    let wheelDotEls = [];
+    let wheelRimLabelEls = [];
+
+    function buildWheelControls() {
+      const forContainer = document.getElementById('audienceForPills');
+      const becomeContainer = document.getElementById('audienceBecomePills');
+      const dotsEl = document.getElementById('wheelStepDots');
+
+      if (forContainer && becomeContainer) {
+        const makePill = (stage, idx) => `
+          <button
+            type="button"
+            role="tab"
+            data-wheel-pill="${idx}"
+            aria-selected="false"
+            onclick="scrollToWheelStage(${idx})"
+            class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 bg-midnight-900/75 text-midnight-400 border-midnight-700 hover:border-midnight-400 hover:text-white"
+          >
+            ${stage.pill}
+          </button>
+        `;
+        forContainer.innerHTML = WHEEL_STAGES.map((st, i) => (st.group === 'for' ? makePill(st, i) : '')).join('');
+        becomeContainer.innerHTML = WHEEL_STAGES.map((st, i) => (st.group === 'become' ? makePill(st, i) : '')).join('');
+        wheelPillEls = Array.from(document.querySelectorAll('button[data-wheel-pill]')).sort(
+          (a, b) => Number(a.getAttribute('data-wheel-pill')) - Number(b.getAttribute('data-wheel-pill'))
+        );
+      }
+
+      if (dotsEl) {
+        dotsEl.innerHTML = WHEEL_STAGES.map(
+          (st, idx) => `
+            <button
+              type="button"
+              data-wheel-dot="${idx}"
+              onclick="scrollToWheelStage(${idx})"
+              title="${st.pill}"
+              aria-label="Jump to ${st.pill}"
+              class="h-1.5 rounded-full transition-all duration-300 w-2 bg-midnight-700 hover:bg-midnight-500"
+            ></button>
+          `
+        ).join('');
+        wheelDotEls = Array.from(dotsEl.querySelectorAll('button[data-wheel-dot]'));
+      }
+
+      wheelRimLabelEls = Array.from(document.querySelectorAll('.wheel-rim-label[data-stage-label]'));
+    }
+
+    function updateWheelControlsState(stageIdx) {
+      const inactivePill = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 bg-midnight-900/75 text-midnight-400 border-midnight-700 hover:border-midnight-400 hover:text-white';
+      const activeForPill = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 bg-cobalt-600 text-white border-cobalt-400 shadow-[0_0_24px_rgba(37,99,235,0.48)]';
+      const activeBecomePill = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 bg-coral-500 text-white border-coral-400 shadow-[0_0_24px_rgba(249,115,22,0.45)]';
+
+      wheelPillEls.forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-wheel-pill'));
+        const isActive = idx === stageIdx;
+        const isBecome = WHEEL_STAGES[idx].group === 'become';
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.className = isActive ? (isBecome ? activeBecomePill : activeForPill) : inactivePill;
+      });
+
+      wheelDotEls.forEach((dot) => {
+        const idx = Number(dot.getAttribute('data-wheel-dot'));
+        const isActive = idx === stageIdx;
+        const barColor = WHEEL_STAGES[idx].group === 'become' ? 'bg-coral-500' : 'bg-cobalt-500';
+        dot.className = `h-1.5 rounded-full transition-all duration-300 ${
+          isActive ? `w-7 ${barColor}` : 'w-2 bg-midnight-700 hover:bg-midnight-500'
+        }`;
+      });
+    }
+
+    function applyWheelStageContent(stageIdx, animateHub) {
+      const clampedStage = Math.max(0, Math.min(WHEEL_STAGES.length - 1, stageIdx));
+      if (clampedStage === activeWheelStage && !animateHub) return;
+      activeWheelStage = clampedStage;
+
+      const stageData = WHEEL_STAGES[clampedStage];
+      const isBecome = stageData.group === 'become';
+
+      const sweepWedgePath = document.getElementById('wheelSweepWedgePath');
+      const beamLine = document.getElementById('wheelBeamLine');
+      const beamTip = document.getElementById('wheelBeamTip');
+      const ambient = document.getElementById('wheelAmbientPrimary');
+
+      if (sweepWedgePath) {
+        sweepWedgePath.setAttribute('fill', isBecome ? 'url(#sweepGradBecome)' : 'url(#sweepGradFor)');
+        sweepWedgePath.setAttribute('stroke', isBecome ? '#FB923C' : '#60A5FA');
+      }
+      if (beamLine) {
+        beamLine.setAttribute('stroke', isBecome ? 'url(#beamLineCoral)' : 'url(#beamLineCobalt)');
+      }
+      if (beamTip) {
+        beamTip.setAttribute('fill', isBecome ? '#FDBA74' : '#93C5FD');
+      }
+      if (ambient) {
+        ambient.className = `absolute top-1/2 right-1/4 -translate-y-1/2 w-[340px] sm:w-[480px] h-[340px] sm:h-[480px] rounded-full blur-[110px] transition-colors duration-700 ${
+          isBecome ? 'bg-coral-500/15' : 'bg-cobalt-600/15'
+        }`;
+      }
+
+      wheelRimLabelEls.forEach((label) => {
+        const idx = Number(label.getAttribute('data-stage-label'));
+        label.setAttribute('fill', idx === clampedStage ? '#FFFFFF' : '#647496');
+        label.setAttribute('font-weight', idx === clampedStage ? '700' : '500');
+      });
+
+      updateWheelControlsState(clampedStage);
+
+      const hubBox = document.getElementById('wheelHubContent');
+      const hubEyebrow = document.getElementById('hubEyebrow');
+      const hubTitle = document.getElementById('hubTitle');
+      const hubSub = document.getElementById('hubSub');
+      const counterEl = document.getElementById('wheelStageCounter');
+      const metaEl = document.getElementById('wheelStageMeta');
+      const summaryEl = document.getElementById('wheelStageSummary');
+
+      if (hubEyebrow) {
+        hubEyebrow.textContent = stageData.eyebrow;
+        hubEyebrow.className = `font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors duration-300 ${
+          isBecome ? 'text-coral-400' : 'text-cobalt-400'
+        }`;
+      }
+      if (hubTitle) hubTitle.textContent = stageData.title;
+      if (hubSub) hubSub.textContent = stageData.sub;
+      if (counterEl) {
+        counterEl.textContent = `${String(clampedStage + 1).padStart(2, '0')} / 06 · ${isBecome ? 'Outcome' : 'Entry Profile'}`;
+        counterEl.className = `font-semibold transition-colors duration-300 ${isBecome ? 'text-coral-400' : 'text-cobalt-400'}`;
+      }
+      if (metaEl) metaEl.textContent = stageData.meta;
+      if (summaryEl) summaryEl.textContent = stageData.summary;
+
+      if (animateHub && hubBox && !prefersReducedMotion) {
+        hubBox.classList.remove('hub-swap-anim');
+        requestAnimationFrame(() => hubBox.classList.add('hub-swap-anim'));
+      }
+    }
+
+    function runWheelAnimationLoop() {
+      const sweepSector = document.getElementById('wheelSweepSector');
+      const diff = targetWheelAngle - currentWheelAngle;
+
+      if (Math.abs(diff) < 0.08) {
+        currentWheelAngle = targetWheelAngle;
+        if (sweepSector) {
+          sweepSector.setAttribute('transform', `rotate(${currentWheelAngle.toFixed(2)} 280 280)`);
+        }
+        wheelRafId = null;
+        return;
+      }
+
+      currentWheelAngle += diff * 0.18;
+      if (sweepSector) {
+        sweepSector.setAttribute('transform', `rotate(${currentWheelAngle.toFixed(2)} 280 280)`);
+      }
+      wheelRafId = requestAnimationFrame(runWheelAnimationLoop);
+    }
+
+    function setWheelTargetAngle(angleDeg) {
+      targetWheelAngle = Math.max(0, Math.min(300, angleDeg));
+      if (prefersReducedMotion) {
+        currentWheelAngle = targetWheelAngle;
+        const sweepSector = document.getElementById('wheelSweepSector');
+        if (sweepSector) {
+          sweepSector.setAttribute('transform', `rotate(${currentWheelAngle.toFixed(2)} 280 280)`);
+        }
+        return;
+      }
+      if (!wheelRafId) {
+        wheelRafId = requestAnimationFrame(runWheelAnimationLoop);
+      }
+    }
+
+    function smoothScrollTo(top) {
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    }
+
+    function getStickyOffset() {
+      return window.innerWidth < 768 ? 56 : 64;
+    }
+
+    function scrollToWheelStage(stageIdx) {
+      const clamped = Math.max(0, Math.min(WHEEL_STAGES.length - 1, stageIdx));
+      const section = document.getElementById('who-is-it-for');
+      const scrollableDistance = cachedScrollRanges.wheel;
+
+      wheelScrollLockUntil = performance.now() + 750;
+      setWheelTargetAngle(clamped * 60);
+      applyWheelStageContent(clamped, true);
+
+      if (!section) return;
+      const stickyOffset = getStickyOffset();
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY - stickyOffset;
+      if (scrollableDistance > 80) {
+        const targetProgress = clamped / (WHEEL_STAGES.length - 1);
+        smoothScrollTo(sectionTop + scrollableDistance * targetProgress);
+      } else {
+        smoothScrollTo(sectionTop);
+      }
+    }
+
+    function stepWheelStage(delta) {
+      const next = (Math.max(0, activeWheelStage) + delta + WHEEL_STAGES.length) % WHEEL_STAGES.length;
+      scrollToWheelStage(next);
+    }
+
+    function syncWheelWithScroll() {
+      if (performance.now() < wheelScrollLockUntil) return;
+      const section = document.getElementById('who-is-it-for');
+      const scrollableDistance = cachedScrollRanges.wheel;
+      if (!section || scrollableDistance <= 80) return;
+
+      const rect = section.getBoundingClientRect();
+      const stickyOffset = getStickyOffset();
+      const rawProgress = (stickyOffset - rect.top) / scrollableDistance;
+      const clamped = Math.min(1, Math.max(0, rawProgress));
+
+      const desiredAngle = clamped * 300;
+      const nextStage = Math.min(WHEEL_STAGES.length - 1, Math.round(desiredAngle / 60));
+
+      setWheelTargetAngle(desiredAngle);
+      if (nextStage !== activeWheelStage) {
+        applyWheelStageContent(nextStage, true);
+      }
+    }
+
+    function initAudienceWheel() {
+      buildAudienceWheelGeometry();
+      buildWheelControls();
+      activeWheelStage = -1;
+      currentWheelAngle = 0;
+      targetWheelAngle = 0;
+      applyWheelStageContent(0, false);
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* D1. INTERACTIVE 9-PHASE CONNECTION GRAPH (SCROLL-DRIVEN PPT SLIDE)    */
+    /* --------------------------------------------------------------------- */
+    function selectPhase(phaseId, fromScroll) {
+      const targetIdx = Math.max(0, PHASES.findIndex((p) => p.id === phaseId));
+      const changed = phaseId !== activePhaseId;
+      activePhaseId = phaseId;
+
+      if (changed) {
+        renderPhaseGraph();
+      }
+
+      if (!fromScroll) {
+        const section = document.getElementById('skill-graph');
+        if (section) {
+          phaseScrollLockUntil = performance.now() + 750;
+          const stickyOffset = getStickyOffset();
+          const sectionTop = section.getBoundingClientRect().top + window.scrollY - stickyOffset;
+          const scrollableDistance = cachedScrollRanges.phase;
+          if (scrollableDistance > 80) {
+            const targetProgress = targetIdx / (PHASES.length - 1);
+            smoothScrollTo(sectionTop + scrollableDistance * targetProgress);
+          } else {
+            smoothScrollTo(sectionTop);
+          }
+        }
+      }
+    }
+
+    function syncPhaseWithScroll() {
+      if (performance.now() < phaseScrollLockUntil) return;
+      const section = document.getElementById('skill-graph');
+      const scrollableDistance = cachedScrollRanges.phase;
+      if (!section || scrollableDistance <= 80) return;
+
+      const rect = section.getBoundingClientRect();
+      const stickyOffset = getStickyOffset();
+      const rawProgress = (stickyOffset - rect.top) / scrollableDistance;
+      const clamped = Math.min(1, Math.max(0, rawProgress));
+
+      const activeLine = document.getElementById('phaseFlowActiveLine');
+      if (activeLine) {
+        const smoothX = 60 + clamped * 1000;
+        activeLine.setAttribute('x2', smoothX.toFixed(1));
+      }
+
+      const nextIdx = Math.min(PHASES.length - 1, Math.round(clamped * (PHASES.length - 1)));
+      const nextPhaseId = PHASES[nextIdx].id;
+      if (nextPhaseId !== activePhaseId) {
+        selectPhase(nextPhaseId, true);
+      }
+    }
+
+    let phaseRailButtons = [];
+
+    function buildPhaseRail() {
+      const rail = document.getElementById('phaseNodeRail');
+      if (!rail) return;
+
+      rail.innerHTML = PHASES.map(
+        (phase, idx) => `
+          <button
+            type="button"
+            data-phase-idx="${idx}"
+            onclick="selectPhase('${phase.id}', false)"
+            class="group text-left rounded-xl p-2.5 sm:p-3 border transition-all duration-300 bg-midnight-950/60 border-midnight-800 text-midnight-400 hover:border-midnight-600 hover:text-white opacity-55 hover:opacity-100"
+          >
+            <div class="flex items-center justify-between text-[10px] font-mono">
+              <span data-phase-num class="text-midnight-500">${phase.num}</span>
+              <span class="text-midnight-500">W${phase.weeks.join('–')}</span>
+            </div>
+            <p class="mt-1 font-display text-xs sm:text-sm font-bold truncate">${phase.name}</p>
+          </button>
+        `
+      ).join('');
+      phaseRailButtons = Array.from(rail.querySelectorAll('button[data-phase-idx]'));
+    }
+
+    function updatePhaseRailState(activeIdx) {
+      if (!phaseRailButtons.length) buildPhaseRail();
+
+      const clsCurrent = 'group text-left rounded-xl p-2.5 sm:p-3 border transition-all duration-300 bg-cobalt-600/25 border-cobalt-400 text-white node-pulse scale-[1.03] shadow-[0_0_24px_rgba(59,130,246,0.32)] ring-1 ring-cobalt-400/50';
+      const clsDone = 'group text-left rounded-xl p-2.5 sm:p-3 border transition-all duration-300 bg-midnight-950/90 border-cobalt-700/60 text-midnight-200 hover:border-cobalt-400 opacity-85 hover:opacity-100';
+      const clsPending = 'group text-left rounded-xl p-2.5 sm:p-3 border transition-all duration-300 bg-midnight-950/60 border-midnight-800 text-midnight-400 hover:border-midnight-600 hover:text-white opacity-55 hover:opacity-100';
+
+      phaseRailButtons.forEach((btn) => {
+        const idx = Number(btn.getAttribute('data-phase-idx'));
+        const isCurrent = idx === activeIdx;
+        const isDone = idx < activeIdx;
+        btn.className = isCurrent ? clsCurrent : isDone ? clsDone : clsPending;
+        const numSpan = btn.querySelector('[data-phase-num]');
+        if (numSpan) numSpan.className = isCurrent ? 'text-cobalt-400' : 'text-midnight-500';
+      });
+    }
+
+    function renderPhaseGraph() {
+      const panel = document.getElementById('phaseDetailPanel');
+      const activeLine = document.getElementById('phaseFlowActiveLine');
+      if (!panel) return;
+
+      const activeIdx = Math.max(0, PHASES.findIndex((p) => p.id === activePhaseId));
+      const activePhase = PHASES[activeIdx];
+
+      updatePhaseRailState(activeIdx);
+
+      const isStickyScrub = cachedScrollRanges.phase > 80;
+      if (activeLine && (!isStickyScrub || performance.now() < phaseScrollLockUntil)) {
+        const targetX = 60 + (activeIdx / (PHASES.length - 1)) * 1000;
+        activeLine.setAttribute('x2', String(targetX.toFixed(1)));
+      }
+
+      const phaseWeeks = CURRICULUM_WEEKS.filter((w) => activePhase.weeks.includes(w.week));
+      panel.innerHTML = `
+        <div class="deck-animate grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+          <div class="lg:col-span-5">
+            <div class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-cobalt-400">
+              <span>Phase ${activePhase.num}</span>
+              <span class="text-midnight-600">·</span>
+              <span>Week${activePhase.weeks.length > 1 ? 's' : ''} ${activePhase.weeks.join(' & ')}</span>
+            </div>
+            <h3 class="mt-1.5 font-display text-xl sm:text-2xl lg:text-3xl font-bold text-white">${activePhase.name}</h3>
+            <p class="mt-2 text-xs sm:text-sm text-midnight-300 leading-relaxed">${activePhase.desc}</p>
+            <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-midnight-900 border border-midnight-700 font-mono text-[11px] sm:text-xs text-coral-400">
+              <span>Milestone:</span>
+              <span class="text-porcelain">${activePhase.output}</span>
+            </div>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 ${phaseWeeks.length > 1 ? 'sm:grid-cols-2' : ''} gap-3 sm:gap-4">
+            ${phaseWeeks
+              .map(
+                (w) => `
+                <div class="rounded-xl border border-midnight-800 bg-midnight-900/70 p-3.5 sm:p-4 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between text-xs font-mono">
+                      <span class="text-cobalt-400 font-semibold">Week ${String(w.week).padStart(2, '0')}</span>
+                      <span class="text-midnight-400">${w.hours}</span>
+                    </div>
+                    <h4 class="mt-1 font-display text-sm sm:text-base font-bold text-white">${w.focusTitle}</h4>
+                    <div class="mt-2.5 flex flex-wrap gap-1.5">
+                      ${w.tags.map((t) => `<span class="px-2 py-0.5 rounded-md bg-midnight-950 border border-midnight-800 text-[11px] font-mono text-midnight-300">${t}</span>`).join('')}
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 pt-2 border-t border-midnight-800/80">
+                    <button type="button" onclick="jumpToWeek(${w.week})" class="text-xs font-semibold text-cobalt-400 hover:text-white transition-colors">
+                      Inspect Week ${w.week} →
+                    </button>
+                    <button type="button" onclick="jumpToWeekAndOpenIndex(${w.week})" class="text-xs font-mono text-midnight-400 hover:text-coral-400 transition-colors">
+                      Mon–Sat Schedule ↓
+                    </button>
+                  </div>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+      if (typeof updateSingleStickyFit === 'function') requestAnimationFrame(() => updateSingleStickyFit('skill-graph', 'phaseStickyStage', 768));
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* D2. 10-WEEK SLIDING-PILL DECK                                         */
+    /* --------------------------------------------------------------------- */
+    let weekTabEls = [];
+
+    function renderWeekTabs() {
+      const track = document.getElementById('weekTabsTrack');
+      if (!track) return;
+
+      track.querySelectorAll('button[data-week-tab]').forEach((b) => b.remove());
+      const frag = document.createDocumentFragment();
+      weekTabEls = [];
+
+      CURRICULUM_WEEKS.forEach((w) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-week-tab', String(w.week));
+        btn.onclick = () => selectWeek(w.week, true);
+        btn.className = `relative z-10 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-colors duration-300 whitespace-nowrap ${
+          w.week === activeWeekNum ? 'text-white' : 'text-midnight-500 hover:text-midnight-950'
+        }`;
+        btn.innerHTML = `<span>W${String(w.week).padStart(2, '0')}</span> <span class="hidden sm:inline font-sans font-medium opacity-80">· ${w.phase}</span>`;
+        frag.appendChild(btn);
+        weekTabEls.push(btn);
+      });
+
+      track.appendChild(frag);
+      requestAnimationFrame(positionWeekPillSlider);
+    }
+
+    function positionWeekPillSlider() {
+      const slider = document.getElementById('weekPillSlider');
+      const activeBtn = weekTabEls[activeWeekNum - 1] || document.querySelector(`button[data-week-tab="${activeWeekNum}"]`);
+      if (!slider || !activeBtn) return;
+
+      const targetW = activeBtn.offsetWidth;
+      const targetLeft = activeBtn.offsetLeft;
+      const tabsShell = document.getElementById('weekTabsShell');
+      const needsScroll = tabsShell && tabsShell.scrollWidth > tabsShell.clientWidth;
+      const shellScrollLeft = needsScroll ? Math.max(0, targetLeft - tabsShell.clientWidth / 2 + targetW / 2) : 0;
+
+      slider.style.width = `${targetW}px`;
+      slider.style.transform = `translateX(${targetLeft - 6}px)`;
+
+      weekTabEls.forEach((btn) => {
+        const isCurrent = Number(btn.getAttribute('data-week-tab')) === activeWeekNum;
+        btn.className = `relative z-10 px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-colors duration-300 whitespace-nowrap ${
+          isCurrent ? 'text-white' : 'text-midnight-500 hover:text-midnight-950'
+        }`;
+      });
+
+      if (needsScroll) {
+        tabsShell.scrollTo({ left: shellScrollLeft, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    }
+
+    function scrollToDeckWeek(weekNum) {
+      const section = document.getElementById('curriculum-deck');
+      if (!section || activeDeckMode !== 'deck') return;
+
+      deckScrollLockUntil = performance.now() + 750;
+      const stickyOffset = getStickyOffset();
+      const sectionTop = section.getBoundingClientRect().top + window.scrollY - stickyOffset;
+      const scrollableDistance = cachedScrollRanges.deck;
+      if (scrollableDistance > 80) {
+        const targetProgress = (weekNum - 1) / (CURRICULUM_WEEKS.length - 1);
+        smoothScrollTo(sectionTop + scrollableDistance * targetProgress);
+      } else {
+        smoothScrollTo(sectionTop);
+      }
+    }
+
+    function selectWeek(weekNum, stopAuto, fromScroll) {
+      if (stopAuto) stopAutoPlay();
+      const clamped = Math.max(1, Math.min(10, weekNum));
+      const changed = clamped !== activeWeekNum;
+      activeWeekNum = clamped;
+
+      if (changed) {
+        positionWeekPillSlider();
+        renderActiveWeekCard();
+      }
+
+      if (!fromScroll && activeDeckMode === 'deck') {
+        scrollToDeckWeek(clamped);
+      }
+    }
+
+    function syncDeckWithScroll() {
+      if (activeDeckMode !== 'deck' || performance.now() < deckScrollLockUntil) return;
+      const section = document.getElementById('curriculum-deck');
+      const scrollableDistance = cachedScrollRanges.deck;
+      if (!section || scrollableDistance <= 80) return;
+
+      const rect = section.getBoundingClientRect();
+      const stickyOffset = getStickyOffset();
+      const rawProgress = (stickyOffset - rect.top) / scrollableDistance;
+      const clamped = Math.min(1, Math.max(0, rawProgress));
+
+      const nextWeek = Math.min(CURRICULUM_WEEKS.length, Math.max(1, Math.round(clamped * (CURRICULUM_WEEKS.length - 1)) + 1));
+      if (nextWeek !== activeWeekNum) {
+        selectWeek(nextWeek, false, true);
+      }
+    }
+
+    function renderActiveWeekCard() {
+      const container = document.getElementById('activeWeekCardContainer');
+      if (!container) return;
+      const w = CURRICULUM_WEEKS[activeWeekNum - 1];
+      if (!w) return;
+
+      container.innerHTML = `
+        <article class="deck-animate rounded-2xl border border-hairline bg-surface shadow-sm overflow-hidden">
+          <!-- Card Header -->
+          <div class="deck-card-header p-4 sm:p-5 border-b border-hairline bg-gradient-to-br from-surface via-surface to-porcelain">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <span class="px-2.5 py-0.5 sm:py-1 rounded-lg bg-midnight-950 text-white font-mono text-[11px] sm:text-xs font-semibold">
+                  WEEK ${String(w.week).padStart(2, '0')} / 10
+                </span>
+                <span class="px-2.5 py-0.5 sm:py-1 rounded-lg bg-cobalt-50 text-cobalt-700 border border-cobalt-100 font-mono text-[11px] sm:text-xs font-semibold">
+                  ${w.phase}
+                </span>
+                <span class="font-mono text-[11px] sm:text-xs text-midnight-400">${w.hours}</span>
+              </div>
+              <span class="font-mono text-[11px] sm:text-xs text-coral-600 bg-coral-50 border border-coral-100 px-2.5 py-0.5 sm:py-1 rounded-lg">
+                Milestone: ${w.milestone}
+              </span>
+            </div>
+
+            <h3 class="mt-2.5 font-display text-lg sm:text-2xl font-bold tracking-[-0.02em] text-midnight-950">
+              ${w.focusTitle}
+            </h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-midnight-500 max-w-3xl leading-relaxed">
+              ${w.summary}
+            </p>
+
+            <!-- Core Stack Badges -->
+            <div class="mt-2.5 flex flex-wrap gap-1.5">
+              ${w.tags
+                .map(
+                  (tag) =>
+                    `<span class="px-2 py-0.5 rounded-lg bg-porcelain border border-hairline font-mono text-[11px] text-midnight-700">${tag}</span>`
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Two-Column Outskill Breakdown: What You'll Learn vs 01/02/03 Deliverables -->
+          <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-hairline">
+            <div class="deck-card-col p-4 sm:p-5">
+              <p class="text-[11px] font-mono uppercase tracking-[0.16em] text-midnight-400 font-semibold">
+                What You'll Learn
+              </p>
+              <ul class="mt-2.5 space-y-1.5 sm:space-y-2">
+                ${w.learnPoints
+                  .map(
+                    (pt, idx) => `
+                    <li class="stagger-item flex items-start gap-2.5 text-xs sm:text-sm text-midnight-700 leading-snug sm:leading-relaxed" style="animation-delay: ${0.06 * (idx + 1)}s">
+                      <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-cobalt-600 shrink-0"></span>
+                      <span>${pt}</span>
+                    </li>
+                  `
+                  )
+                  .join('')}
+              </ul>
+            </div>
+
+            <div class="deck-card-col p-4 sm:p-5 bg-porcelain/50">
+              <p class="text-[11px] font-mono uppercase tracking-[0.16em] text-midnight-400 font-semibold">
+                Monorepo Deliverables
+              </p>
+              <div class="mt-2.5 space-y-2">
+                ${w.deliverables
+                  .map(
+                    (del, idx) => `
+                    <div class="stagger-item flex items-start gap-2.5 p-2.5 rounded-xl bg-surface border border-hairline" style="animation-delay: ${0.08 * (idx + 1)}s">
+                      <span class="font-mono text-xs font-bold text-coral-600 pt-0.5">0${idx + 1}</span>
+                      <p class="text-xs sm:text-sm text-midnight-800 leading-snug">${del}</p>
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer Navigation -->
+          <div class="deck-card-footer px-4 sm:px-5 py-2.5 sm:py-3 border-t border-hairline bg-surface flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="selectWeek(${w.week === 1 ? 10 : w.week - 1}, true, false)"
+                class="px-3 py-1.5 rounded-xl border border-hairline text-xs font-semibold text-midnight-700 hover:border-midnight-950 hover:text-midnight-950 transition-colors"
+              >
+                ← Prev Week
+              </button>
+              <button
+                type="button"
+                onclick="selectWeek(${w.week === 10 ? 1 : w.week + 1}, true, false)"
+                class="px-3 py-1.5 rounded-xl bg-midnight-950 text-white text-xs font-semibold hover:bg-cobalt-600 transition-colors"
+              >
+                Next Week →
+              </button>
+            </div>
+            <button
+              type="button"
+              onclick="jumpToWeekAndOpenIndex(${w.week})"
+              class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-cobalt-700 hover:text-coral-600 transition-colors"
+            >
+              <span>Open Week ${w.week} Day-Wise (Mon–Sat) ↓</span>
+            </button>
+          </div>
+        </article>
+      `;
+      if (typeof updateSingleStickyFit === 'function') requestAnimationFrame(() => updateSingleStickyFit('curriculum-deck', 'deckStickyStage', 768));
+    }
+
+    function renderAllCardsView() {
+      const grid = document.getElementById('allWeeksGrid');
+      if (!grid) return;
+      grid.innerHTML = CURRICULUM_WEEKS.map(
+        (w) => `
+        <article class="rounded-2xl border border-hairline bg-surface p-6 flex flex-col justify-between gap-4 hover:border-cobalt-400 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs font-mono">
+              <span class="px-2 py-0.5 rounded bg-midnight-950 text-white font-semibold">W${String(w.week).padStart(2, '0')} · ${w.phase}</span>
+              <span class="text-midnight-400">${w.hours}</span>
+            </div>
+            <h3 class="mt-3 font-display text-lg font-bold text-midnight-950">${w.focusTitle}</h3>
+            <p class="mt-2 text-sm text-midnight-500 leading-relaxed">${w.summary}</p>
+            <div class="mt-3 flex flex-wrap gap-1.5">
+              ${w.tags.map((t) => `<span class="px-2 py-0.5 rounded bg-porcelain border border-hairline font-mono text-[11px] text-midnight-700">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="pt-3 border-t border-hairline flex items-center justify-between gap-2 text-xs">
+            <span class="font-mono text-coral-600 truncate">${w.milestone}</span>
+            <button type="button" onclick="jumpToWeekAndOpenIndex(${w.week})" class="shrink-0 font-semibold text-cobalt-700 hover:underline">
+              Mon–Sat ↓
+            </button>
+          </div>
+        </article>
+      `
+      ).join('');
+    }
+
+    function setDeckMode(mode) {
+      activeDeckMode = mode;
+      const section = document.getElementById('curriculum-deck');
+      const stickyStage = document.getElementById('deckStickyStage');
+      const btnDeck = document.getElementById('btnDeckMode');
+      const btnAll = document.getElementById('btnAllMode');
+      const tabsShell = document.getElementById('weekTabsShell');
+      const cardBox = document.getElementById('activeWeekCardContainer');
+      const allGrid = document.getElementById('allWeeksGrid');
+
+      if (mode === 'all') {
+        stopAutoPlay();
+        if (section) section.className = 'relative bg-porcelain border-b border-hairline py-16 sm:py-24';
+        if (stickyStage) stickyStage.className = 'relative';
+        if (btnAll) btnAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-midnight-950 text-white transition-colors';
+        if (btnDeck) btnDeck.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-midnight-500 hover:text-midnight-950 transition-colors';
+        if (tabsShell) tabsShell.classList.add('hidden');
+        if (cardBox) cardBox.classList.add('hidden');
+        if (allGrid) allGrid.classList.remove('hidden');
+        requestAnimationFrame(refreshLayoutMetrics);
+      } else {
+        if (section) section.className = 'relative bg-porcelain border-b border-hairline md:h-[340vh] overflow-x-clip';
+        if (stickyStage) stickyStage.className = 'md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center md:py-5 overflow-x-clip';
+        if (btnDeck) btnDeck.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-midnight-950 text-white transition-colors';
+        if (btnAll) btnAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-midnight-500 hover:text-midnight-950 transition-colors';
+        if (tabsShell) tabsShell.classList.remove('hidden');
+        if (cardBox) cardBox.classList.remove('hidden');
+        if (allGrid) allGrid.classList.add('hidden');
+        requestAnimationFrame(() => {
+          updateStickyFit();
+          positionWeekPillSlider();
+          scrollToDeckWeek(activeWeekNum);
+        });
+      }
+    }
+
+    function toggleAutoPlay() {
+      if (autoPlayTimer) {
+        stopAutoPlay();
+      } else {
+        if (activeDeckMode !== 'deck') setDeckMode('deck');
+        const dot = document.getElementById('autoPlayDot');
+        const lbl = document.getElementById('autoPlayLabel');
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-coral-500 animate-ping';
+        if (lbl) lbl.textContent = 'Playing…';
+        autoPlayTimer = setInterval(() => {
+          if (document.hidden) return;
+          const nextWeek = activeWeekNum === 10 ? 1 : activeWeekNum + 1;
+          selectWeek(nextWeek, false, activePptSlideIdx !== 3);
+        }, 3800);
+      }
+    }
+
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      const dot = document.getElementById('autoPlayDot');
+      const lbl = document.getElementById('autoPlayLabel');
+      if (dot) dot.className = 'w-2 h-2 rounded-full bg-midnight-300';
+      if (lbl) lbl.textContent = 'Auto-Walkthrough';
+    }
+
+    function jumpToWeek(weekNum) {
+      const wasAllMode = activeDeckMode !== 'deck';
+      if (wasAllMode) {
+        activeWeekNum = Math.max(1, Math.min(10, weekNum));
+        renderActiveWeekCard();
+        setDeckMode('deck');
+        stopAutoPlay();
+        return;
+      }
+      selectWeek(weekNum, true, false);
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* D3. DUAL-ROW INFINITE MARQUEE                                         */
+    /* --------------------------------------------------------------------- */
+    function renderMarquee() {
+      const topRow = document.getElementById('marqueeRowTop');
+      const bottomRow = document.getElementById('marqueeRowBottom');
+      if (!topRow || !bottomRow) return;
+
+      const makePill = (item, accent) => `
+        <button
+          type="button"
+          onclick="jumpToWeek(${item.week})"
+          class="group inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-porcelain border border-hairline ${
+            accent === 'coral' ? 'hover:border-coral-500' : 'hover:border-cobalt-500'
+          } hover:bg-surface transition-all duration-200 whitespace-nowrap"
+        >
+          <span class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded ${
+            accent === 'coral'
+              ? 'bg-coral-50 text-coral-600 border border-coral-100'
+              : 'bg-cobalt-50 text-cobalt-700 border border-cobalt-100'
+          }">W${String(item.week).padStart(2, '0')}</span>
+          <span class="text-xs sm:text-sm font-semibold text-midnight-800 group-hover:text-midnight-950">${item.label}</span>
+        </button>
+      `;
+
+      const row1Html = MARQUEE_ROW_1.map((item) => makePill(item, 'cobalt')).join('');
+      const row2Html = MARQUEE_ROW_2.map((item) => makePill(item, 'coral')).join('');
+
+      /* Duplicate each row so -50% CSS translate loops seamlessly */
+      topRow.innerHTML = row1Html + row1Html;
+      bottomRow.innerHTML = row2Html + row2Html;
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* D4. 10-WEEK CURRICULUM INDEX WITH EXPANDABLE MON–SUN DAY-WISE VIEW    */
+    /* --------------------------------------------------------------------- */
+    function getFilteredIndexWeeks() {
+      if (indexFilterPhase === 'All') return CURRICULUM_WEEKS;
+      return CURRICULUM_WEEKS.filter((w) => w.phase === indexFilterPhase);
+    }
+
+    function renderIndexPhaseFilters() {
+      const container = document.getElementById('indexPhaseFilters');
+      if (!container) return;
+
+      const uniquePhases = ['All', ...new Set(CURRICULUM_WEEKS.map((w) => w.phase))];
+      container.innerHTML = uniquePhases
+        .map((phase) => {
+          const isActive = phase === indexFilterPhase;
+          return `
+            <button
+              type="button"
+              onclick="setIndexFilter('${phase}')"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors ${
+                isActive
+                  ? 'bg-midnight-950 text-white border-midnight-950'
+                  : 'bg-surface text-midnight-600 border-hairline hover:border-cobalt-500 hover:text-cobalt-700'
+              }"
+            >
+              ${phase}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function setIndexFilter(phaseName) {
+      indexFilterPhase = phaseName;
+      renderIndexPhaseFilters();
+      renderCurriculumIndex();
+      requestAnimationFrame(refreshLayoutMetrics);
+    }
+
+    function updateToggleAllLabel() {
+      const label = document.getElementById('toggleAllDaysLabel');
+      if (!label) return;
+      const visible = getFilteredIndexWeeks();
+      const allOpen = visible.length > 0 && visible.every((w) => openIndexWeeks.has(w.week));
+      label.textContent = allOpen ? 'Collapse All Days' : 'Expand All Days';
+    }
+
+    function toggleIndexWeek(weekNum) {
+      if (openIndexWeeks.has(weekNum)) {
+        openIndexWeeks.delete(weekNum);
+      } else {
+        openIndexWeeks.add(weekNum);
+      }
+      renderCurriculumIndex();
+      requestAnimationFrame(refreshLayoutMetrics);
+    }
+
+    function toggleAllIndexWeeks() {
+      const visible = getFilteredIndexWeeks();
+      const allOpen = visible.length > 0 && visible.every((w) => openIndexWeeks.has(w.week));
+      if (allOpen) {
+        visible.forEach((w) => openIndexWeeks.delete(w.week));
+      } else {
+        visible.forEach((w) => openIndexWeeks.add(w.week));
+      }
+      renderCurriculumIndex();
+      requestAnimationFrame(refreshLayoutMetrics);
+    }
+
+    function jumpToWeekAndOpenIndex(weekNum) {
+      indexFilterPhase = 'All';
+      openIndexWeeks.add(weekNum);
+      renderIndexPhaseFilters();
+      renderCurriculumIndex();
+      refreshLayoutMetrics();
+
+      requestAnimationFrame(() => {
+        const row = document.getElementById(`index-week-row-${weekNum}`);
+        if (row) {
+          smoothScrollTo(row.getBoundingClientRect().top + window.scrollY - (getStickyOffset() + 16));
+        }
+      });
+    }
+
+    function renderCurriculumIndex() {
+      const tbody = document.getElementById('curriculumIndexBody');
+      if (!tbody) return;
+
+      const visibleWeeks = getFilteredIndexWeeks();
+      tbody.innerHTML = visibleWeeks
+        .map((w) => {
+          const isOpen = openIndexWeeks.has(w.week);
+          const isScrollActive = lastHighlightedIndexWeek === w.week;
+          return `
+            <tr
+              id="index-week-row-${w.week}"
+              data-index-week="${w.week}"
+              onclick="toggleIndexWeek(${w.week})"
+              class="index-week-row cursor-pointer hover:bg-cobalt-50/50 ${
+                isOpen ? 'bg-cobalt-50/40' : ''
+              } ${isScrollActive ? 'is-scroll-active' : ''}"
+            >
+              <td class="py-3 sm:py-4 px-2.5 sm:px-5 text-center font-mono text-xs font-bold text-midnight-950">
+                ${String(w.week).padStart(2, '0')}
+              </td>
+              <td class="py-3 sm:py-4 px-3 sm:px-5 hidden sm:table-cell">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-porcelain border border-hairline font-mono text-[11px] font-semibold text-midnight-700">
+                  ${w.phase}
+                </span>
+              </td>
+              <td class="py-3 sm:py-4 px-3 sm:px-5">
+                <span class="sm:hidden inline-flex items-center px-2 py-0.5 mb-1 rounded bg-porcelain border border-hairline font-mono text-[10px] font-semibold text-midnight-700">
+                  ${w.phase} · ${w.hours}
+                </span>
+                <p class="font-display font-bold text-midnight-950 leading-snug text-xs sm:text-sm">${w.focusTitle}</p>
+                <p class="mt-0.5 text-[11px] sm:text-xs font-mono text-midnight-400">
+                  <span>Milestone: ${w.milestone}</span>
+                  <span class="hidden sm:inline md:hidden text-cobalt-700 font-semibold"> · ${w.hours}</span>
+                </p>
+              </td>
+              <td class="py-3 sm:py-4 px-3 sm:px-5 text-right font-mono text-xs font-semibold text-midnight-600 hidden md:table-cell">
+                ${w.hours}
+              </td>
+              <td class="py-3 sm:py-4 px-2.5 sm:px-5 text-right">
+                <button
+                  type="button"
+                  aria-expanded="${isOpen}"
+                  onclick="event.stopPropagation(); toggleIndexWeek(${w.week})"
+                  class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                    isOpen
+                      ? 'bg-midnight-950 text-white border-midnight-950'
+                      : 'bg-surface text-cobalt-700 border-cobalt-200 hover:bg-cobalt-600 hover:text-white hover:border-cobalt-600'
+                  }"
+                >
+                  <span>${isOpen ? 'Close' : 'Open'}</span>
+                  <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+              </td>
+            </tr>
+            ${
+              isOpen
+                ? `
+              <tr class="bg-porcelain/75">
+                <td colspan="5" class="p-0">
+                  <div class="daywise-panel-enter px-4 sm:px-6 py-5 border-t border-hairline">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-midnight-950 text-white font-mono text-[11px] font-semibold">
+                          Week ${w.week} · Mon–Sat Schedule
+                        </span>
+                        <span class="font-mono text-xs text-midnight-500">${w.hours} total</span>
+                      </div>
+                      <span class="font-mono text-xs text-coral-600">Milestone: ${w.milestone}</span>
+                    </div>
+
+                    <div class="rounded-xl border border-hairline bg-surface overflow-x-auto">
+                      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                          <tr class="bg-midnight-900/5 border-b border-hairline font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-midnight-500">
+                            <th class="py-2.5 px-3 sm:px-4 w-16">Day</th>
+                            <th class="py-2.5 px-3 sm:px-4 w-24">Time</th>
+                            <th class="py-2.5 px-3 sm:px-4">Focus &amp; Topics</th>
+                            <th class="py-2.5 px-3 sm:px-4 w-56 sm:w-64">Monorepo Output</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-hairline">
+                          ${w.days
+                            .map(
+                              (d) => `
+                              <tr class="${d.weekend ? 'bg-coral-50/45' : 'bg-surface'}">
+                                <td class="py-3 px-3 sm:px-4 align-top font-mono font-bold ${
+                                  d.weekend ? 'text-coral-600' : 'text-midnight-950'
+                                }">
+                                  ${d.day}
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 align-top whitespace-nowrap font-mono text-xs ${
+                                  d.weekend ? 'text-coral-600 font-semibold' : 'text-midnight-500'
+                                }">
+                                  ${d.time}
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 align-top text-midnight-700 leading-relaxed">
+                                  ${formatInlineCode(d.focus)}
+                                </td>
+                                <td class="py-3 px-3 sm:px-4 align-top text-midnight-900 font-medium leading-snug">
+                                  ${formatInlineCode(d.output)}
+                                </td>
+                              </tr>
+                            `
+                            )
+                            .join('')}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            `
+                : ''
+            }
+          `;
+        })
+        .join('');
+
+      cachedIndexRows = Array.from(tbody.querySelectorAll('.index-week-row'));
+      updateToggleAllLabel();
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* E. SCROLL PROGRESS, PARALLAX, PPT SLIDES & REVEAL OBSERVERS           */
+    /* --------------------------------------------------------------------- */
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let scrollTickPending = false;
+    let resizeTickPending = false;
+    let activeHeroMetaIdx = 0;
+    let heroScrollLockUntil = 0;
+    let activePptSlideIdx = 0;
+
+    let cachedHeroMetaCells = [];
+    let cachedParallaxEls = [];
+    let cachedIndexRows = [];
+    let cachedPptDots = [];
+    let cachedPptTooltips = [];
+    let cachedSlideSections = [];
+    let cachedDocHeight = 1;
+    const cachedScrollRanges = { hero: 0, wheel: 0, phase: 0, deck: 0 };
+
+    const PPT_SLIDES = [
+      { id: 'hero-slide', label: 'Overview', dark: false },
+      { id: 'who-is-it-for', label: 'Roles & Outcomes', dark: true },
+      { id: 'skill-graph', label: 'Phase Map', dark: true },
+      { id: 'curriculum-deck', label: 'Weekly Syllabus', dark: false },
+      { id: 'topics-marquee', label: 'Core Stack', dark: false },
+      { id: 'full-index', label: '10-Week Index', dark: false },
+    ];
+
+    function cacheDomNodes() {
+      cachedHeroMetaCells = Array.from(document.querySelectorAll('[data-hero-meta]'));
+      cachedParallaxEls = Array.from(document.querySelectorAll('[data-parallax]')).map((el) => ({
+        el,
+        speed: parseFloat(el.getAttribute('data-parallax')) || 0,
+      }));
+      cachedSlideSections = PPT_SLIDES.map((s) => document.getElementById(s.id));
+    }
+
+    function applyHeroMetaHighlight(idx) {
+      activeHeroMetaIdx = idx;
+      const grid = document.getElementById('heroMetaGrid');
+      if (grid) grid.classList.toggle('has-active-meta', idx >= 0);
+      cachedHeroMetaCells.forEach((cell) => {
+        const cellIdx = Number(cell.getAttribute('data-hero-meta'));
+        cell.classList.toggle('is-highlighted', cellIdx === idx);
+      });
+    }
+
+    const STICKY_STAGE_PAIRS = [
+      ['hero-slide', 'heroStickyStage', 768],
+      ['who-is-it-for', 'wheelStickyStage', 0],
+      ['skill-graph', 'phaseStickyStage', 768],
+      ['curriculum-deck', 'deckStickyStage', 768],
+    ];
+
+    function refreshLayoutMetrics() {
+      const vh = window.innerHeight || 800;
+      cachedDocHeight = Math.max(1, document.documentElement.scrollHeight - vh);
+
+      const measureRange = (secId, stageId) => {
+        const sec = document.getElementById(secId);
+        const stage = document.getElementById(stageId);
+        return sec && stage ? Math.max(0, sec.offsetHeight - stage.offsetHeight) : 0;
+      };
+
+      cachedScrollRanges.hero = measureRange('hero-slide', 'heroStickyStage');
+      cachedScrollRanges.wheel = measureRange('who-is-it-for', 'wheelStickyStage');
+      cachedScrollRanges.phase = measureRange('skill-graph', 'phaseStickyStage');
+      cachedScrollRanges.deck = activeDeckMode === 'deck' ? measureRange('curriculum-deck', 'deckStickyStage') : 0;
+    }
+
+    function updateSingleStickyFit(secId, stageId, minW) {
+      const sec = document.getElementById(secId);
+      const stage = document.getElementById(stageId);
+      if (!sec || !stage) return;
+      if (secId === 'curriculum-deck' && activeDeckMode !== 'deck') return;
+
+      const vh = window.innerHeight || 800;
+      const vw = window.innerWidth || 1024;
+      const availableH = vh - getStickyOffset();
+
+      sec.classList.remove('ppt-section-unpinned');
+      stage.classList.remove('ppt-stage-unpinned');
+      const mustUnpin = vw < minW || stage.scrollHeight > availableH + 8;
+      if (mustUnpin) {
+        sec.classList.add('ppt-section-unpinned');
+        stage.classList.add('ppt-stage-unpinned');
+      }
+      refreshLayoutMetrics();
+    }
+
+    function updateStickyFit() {
+      const vh = window.innerHeight || 800;
+      const vw = window.innerWidth || 1024;
+      const availableH = vh - getStickyOffset();
+      const targets = [];
+
+      STICKY_STAGE_PAIRS.forEach(([secId, stageId, minW]) => {
+        if (secId === 'curriculum-deck' && activeDeckMode !== 'deck') return;
+        const sec = document.getElementById(secId);
+        const stage = document.getElementById(stageId);
+        if (!sec || !stage) return;
+        sec.classList.remove('ppt-section-unpinned');
+        stage.classList.remove('ppt-stage-unpinned');
+        targets.push({ sec, stage, minW });
+      });
+
+      /* Batch all scrollHeight reads before writing unpinned classes */
+      const unpinList = targets.map((t) => vw < t.minW || t.stage.scrollHeight > availableH + 8);
+      targets.forEach((t, idx) => {
+        if (unpinList[idx]) {
+          t.sec.classList.add('ppt-section-unpinned');
+          t.stage.classList.add('ppt-stage-unpinned');
+        }
+      });
+
+      refreshLayoutMetrics();
+    }
+
+    function focusHeroMeta(idx) {
+      const clamped = Math.max(0, Math.min(3, idx));
+      heroScrollLockUntil = performance.now() + 750;
+      applyHeroMetaHighlight(clamped);
+
+      const hero = document.getElementById('hero-slide');
+      if (!hero) return;
+      const scrollableDistance = cachedScrollRanges.hero;
+      if (scrollableDistance > 80) {
+        const stickyOffset = getStickyOffset();
+        const heroTop = hero.getBoundingClientRect().top + window.scrollY - stickyOffset;
+        const targetProg = (clamped + 0.5) / 4;
+        smoothScrollTo(heroTop + scrollableDistance * targetProg);
+      }
+    }
+
+    function buildPptSlideRail() {
+      const dotsEl = document.getElementById('pptSlideDots');
+      if (!dotsEl) return;
+
+      dotsEl.innerHTML = PPT_SLIDES.map(
+        (slide, idx) => `
+          <button
+            type="button"
+            onclick="jumpToPptSlide(${idx})"
+            aria-label="Slide ${idx + 1}: ${slide.label}"
+            class="group relative flex items-center justify-center w-5 py-0.5 focus:outline-none"
+          >
+            <span data-ppt-dot="${idx}" class="ppt-slide-dot rounded-full h-2 w-2 bg-midnight-300"></span>
+            <span data-ppt-tip class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-7 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold shadow-md border bg-midnight-950 text-white border-midnight-800">
+              0${idx + 1} · ${slide.label}
+            </span>
+          </button>
+        `
+      ).join('');
+
+      cachedPptDots = Array.from(dotsEl.querySelectorAll('[data-ppt-dot]'));
+      cachedPptTooltips = Array.from(dotsEl.querySelectorAll('[data-ppt-tip]'));
+    }
+
+    function renderPptSlideRail() {
+      const rail = document.getElementById('pptSlideRail');
+      const counter = document.getElementById('pptSlideCounter');
+      const compactBar = document.getElementById('pptSlideCompactBar');
+      const compactLabel = document.getElementById('pptCompactLabel');
+
+      if (!cachedPptDots.length) buildPptSlideRail();
+
+      const currentSlide = PPT_SLIDES[activePptSlideIdx] || PPT_SLIDES[0];
+      const isDark = Boolean(currentSlide.dark);
+      const counterText = `${String(activePptSlideIdx + 1).padStart(2, '0')}/${String(PPT_SLIDES.length).padStart(2, '0')}`;
+
+      if (compactBar) compactBar.classList.toggle('is-dark-slide', isDark);
+      if (compactLabel) compactLabel.textContent = `${counterText} · ${currentSlide.label}`;
+      if (rail) rail.classList.toggle('is-dark-slide', isDark);
+      if (counter) counter.textContent = counterText;
+
+      cachedPptDots.forEach((dot, idx) => {
+        const isActive = idx === activePptSlideIdx;
+        dot.className = `ppt-slide-dot rounded-full ${
+          isActive
+            ? isDark
+              ? 'h-6 w-2 bg-cobalt-400 shadow-[0_0_12px_rgba(96,165,250,0.65)]'
+              : 'h-6 w-2 bg-cobalt-600 shadow-[0_0_10px_rgba(37,99,235,0.45)]'
+            : isDark
+              ? 'h-2 w-2 bg-midnight-600 group-hover:bg-midnight-300'
+              : 'h-2 w-2 bg-midnight-300 group-hover:bg-midnight-700'
+        }`;
+      });
+
+      const tipCls = `pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-7 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold shadow-md border bg-midnight-950 text-white ${
+        isDark ? 'border-midnight-700' : 'border-midnight-800'
+      }`;
+      cachedPptTooltips.forEach((tip) => {
+        tip.className = tipCls;
+      });
+    }
+
+    function jumpToPptSlide(slideIdx) {
+      const clamped = Math.max(0, Math.min(PPT_SLIDES.length - 1, slideIdx));
+      const el = cachedSlideSections[clamped] || document.getElementById(PPT_SLIDES[clamped].id);
+      if (!el) return;
+      const stickyOffset = getStickyOffset();
+      smoothScrollTo(el.getBoundingClientRect().top + window.scrollY - stickyOffset);
+    }
+
+    function stepPptSlide(delta) {
+      jumpToPptSlide(activePptSlideIdx + delta);
+    }
+
+    function syncActivePptSlide(vh) {
+      const probeY = vh * 0.42;
+      let nextSlideIdx = activePptSlideIdx;
+
+      for (let i = 0; i < cachedSlideSections.length; i += 1) {
+        const el = cachedSlideSections[i];
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= probeY && r.bottom >= probeY) {
+          nextSlideIdx = i;
+          break;
+        }
+      }
+
+      if (nextSlideIdx !== activePptSlideIdx) {
+        activePptSlideIdx = nextSlideIdx;
+        renderPptSlideRail();
+      }
+    }
+
+    function updateScrollEffects() {
+      scrollTickPending = false;
+      const vh = window.innerHeight || 800;
+      const stickyOffset = getStickyOffset();
+
+      /* 1. Top reading progress bar (GPU scaleX, zero layout cost) */
+      const progressRatio = cachedDocHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / cachedDocHeight)) : 0;
+      const bar = document.getElementById('scrollProgress');
+      if (bar) bar.style.transform = `scaleX(${progressRatio.toFixed(4)})`;
+
+      /* 2. Hero metadata strip sequential highlight (pinned on md+ viewports) */
+      const hero = document.getElementById('hero-slide');
+      if (hero && performance.now() >= heroScrollLockUntil) {
+        const heroRect = hero.getBoundingClientRect();
+        const scrollableDistance = cachedScrollRanges.hero;
+        let nextMetaIdx = -1;
+
+        if (scrollableDistance > 80) {
+          const rawProg = (stickyOffset - heroRect.top) / scrollableDistance;
+          const clamped = Math.min(1, Math.max(0, rawProg));
+          if (heroRect.bottom > stickyOffset + 120) {
+            nextMetaIdx = Math.min(3, Math.floor(clamped * 3.999));
+          }
+        } else {
+          const heroProg = Math.min(1, Math.max(0, -heroRect.top / Math.max(1, heroRect.height * 0.6)));
+          nextMetaIdx = heroProg > 0.04 ? Math.min(3, Math.floor(heroProg * 4)) : 0;
+        }
+
+        if (nextMetaIdx !== activeHeroMetaIdx) {
+          applyHeroMetaHighlight(nextMetaIdx);
+        }
+      }
+
+      /* 3. Sync Wheel, Phase Map & Week Deck when sticky-scrubbed (single unified rAF loop) */
+      syncWheelWithScroll();
+      syncPhaseWithScroll();
+      syncDeckWithScroll();
+
+      /* 4. Multi-layer parallax (batched reads before writes) */
+      if (!prefersReducedMotion && cachedParallaxEls.length) {
+        const shifts = [];
+        for (let i = 0; i < cachedParallaxEls.length; i += 1) {
+          const item = cachedParallaxEls[i];
+          const rect = item.el.getBoundingClientRect();
+          if (rect.bottom < -160 || rect.top > vh + 160) continue;
+          const offsetFromCenter = rect.top + rect.height / 2 - vh / 2;
+          const shiftY = Math.max(-110, Math.min(110, offsetFromCenter * item.speed * 0.45));
+          shifts.push([item.el, shiftY]);
+        }
+        for (let i = 0; i < shifts.length; i += 1) {
+          shifts[i][0].style.transform = `translate3d(0, ${shifts[i][1].toFixed(1)}px, 0)`;
+        }
+      }
+
+      /* 5. Marquee counter-drift + sequential row spotlight */
+      const marqueeSec = document.getElementById('topics-marquee');
+      const wrapTop = document.getElementById('marqueeWrapTop');
+      const wrapBottom = document.getElementById('marqueeWrapBottom');
+      if (marqueeSec && wrapTop && wrapBottom) {
+        const mRect = marqueeSec.getBoundingClientRect();
+        if (mRect.bottom > 0 && mRect.top < vh) {
+          const mProg = Math.min(1, Math.max(0, (vh - mRect.top) / (vh + mRect.height)));
+          if (!prefersReducedMotion) {
+            const dx = (mProg - 0.5) * 90;
+            wrapTop.style.transform = `translate3d(${(-dx).toFixed(1)}px, 0, 0)`;
+            wrapBottom.style.transform = `translate3d(${dx.toFixed(1)}px, 0, 0)`;
+          }
+          const highlightBottom = mProg >= 0.52;
+          wrapTop.classList.toggle('is-row-active', !highlightBottom);
+          wrapTop.classList.toggle('is-row-dimmed', highlightBottom);
+          wrapBottom.classList.toggle('is-row-active', highlightBottom);
+          wrapBottom.classList.toggle('is-row-dimmed', !highlightBottom);
+        } else {
+          wrapTop.classList.remove('is-row-active', 'is-row-dimmed');
+          wrapBottom.classList.remove('is-row-active', 'is-row-dimmed');
+        }
+      }
+
+      /* 6. Highlight active row in 10-Week Curriculum Index one by one */
+      const indexSection = document.getElementById('full-index');
+      const indexBody = document.getElementById('curriculumIndexBody');
+      if (indexSection && indexBody && cachedIndexRows.length) {
+        const iRect = indexSection.getBoundingClientRect();
+        if (iRect.top < vh && iRect.bottom > 0) {
+          const focusY = vh * 0.44;
+          let closestWeek = -1;
+          let closestDist = Infinity;
+          for (let i = 0; i < cachedIndexRows.length; i += 1) {
+            const r = cachedIndexRows[i].getBoundingClientRect();
+            const d = Math.abs(r.top + r.height / 2 - focusY);
+            if (d < closestDist && d < 150) {
+              closestDist = d;
+              closestWeek = Number(cachedIndexRows[i].getAttribute('data-index-week'));
+            }
+          }
+          indexBody.classList.toggle('has-scroll-active', closestWeek !== -1);
+          if (closestWeek !== lastHighlightedIndexWeek) {
+            lastHighlightedIndexWeek = closestWeek;
+            for (let i = 0; i < cachedIndexRows.length; i += 1) {
+              const wk = Number(cachedIndexRows[i].getAttribute('data-index-week'));
+              cachedIndexRows[i].classList.toggle('is-scroll-active', wk === closestWeek);
+            }
+          }
+        } else {
+          indexBody.classList.remove('has-scroll-active');
+        }
+      }
+
+      /* 7. Update floating PPT Slide Rail */
+      syncActivePptSlide(vh);
+    }
+
+    function scheduleScrollEffects() {
+      if (!scrollTickPending) {
+        scrollTickPending = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
+    }
+
+    function scheduleResizeEffects() {
+      if (!resizeTickPending) {
+        resizeTickPending = true;
+        requestAnimationFrame(() => {
+          resizeTickPending = false;
+          updateStickyFit();
+          positionWeekPillSlider();
+          updateScrollEffects();
+        });
+      }
+    }
+
+    function initOffscreenPausing() {
+      if (!('IntersectionObserver' in window)) return;
+      const shell = document.querySelector('#topics-marquee .marquee-shell');
+      const graphSec = document.getElementById('skill-graph');
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-offscreen', !entry.isIntersecting);
+          });
+        },
+        { rootMargin: '120px 0px' }
+      );
+      if (shell) io.observe(shell);
+      if (graphSec) io.observe(graphSec);
+    }
+
+    function initSpotlight() {
+      const section = document.getElementById('skill-graph');
+      const spotlight = document.getElementById('graphSpotlight');
+      if (!section || !spotlight || prefersReducedMotion) return;
+
+      let spotRaf = false;
+      let spotClientX = 0;
+      let spotClientY = 0;
+
+      section.addEventListener(
+        'mousemove',
+        (e) => {
+          spotClientX = e.clientX;
+          spotClientY = e.clientY;
+          if (!spotRaf) {
+            spotRaf = true;
+            requestAnimationFrame(() => {
+              spotRaf = false;
+              const rect = section.getBoundingClientRect();
+              const x = spotClientX - rect.left;
+              const y = spotClientY - rect.top;
+              spotlight.style.background = `radial-gradient(520px circle at ${x}px ${y}px, rgba(59, 130, 246, 0.14), transparent 65%)`;
+              spotlight.style.opacity = '1';
+            });
+          }
+        },
+        { passive: true }
+      );
+
+      section.addEventListener('mouseleave', () => {
+        spotlight.style.opacity = '0';
+      });
+    }
+
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal-on-scroll');
+      if (!('IntersectionObserver' in window) || prefersReducedMotion) {
+        elements.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    function initKeyboardNav() {
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        /* Slide-to-slide presentation navigation */
+        if (e.key === 'PageDown' || (e.shiftKey && e.key === 'ArrowDown')) {
+          e.preventDefault();
+          stepPptSlide(1);
+          return;
+        }
+        if (e.key === 'PageUp' || (e.shiftKey && e.key === 'ArrowUp')) {
+          e.preventDefault();
+          stepPptSlide(-1);
+          return;
+        }
+
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const delta = e.key === 'ArrowRight' ? 1 : -1;
+
+        if (activePptSlideIdx === 0) {
+          e.preventDefault();
+          const current = activeHeroMetaIdx < 0 ? 0 : activeHeroMetaIdx;
+          focusHeroMeta((current + delta + 4) % 4);
+        } else if (activePptSlideIdx === 1) {
+          e.preventDefault();
+          stepWheelStage(delta);
+        } else if (activePptSlideIdx === 2) {
+          e.preventDefault();
+          const curIdx = Math.max(0, PHASES.findIndex((p) => p.id === activePhaseId));
+          const nextIdx = (curIdx + delta + PHASES.length) % PHASES.length;
+          selectPhase(PHASES[nextIdx].id, false);
+        } else if (activePptSlideIdx === 3 && activeDeckMode === 'deck') {
+          e.preventDefault();
+          selectWeek(delta > 0 ? (activeWeekNum === 10 ? 1 : activeWeekNum + 1) : (activeWeekNum === 1 ? 10 : activeWeekNum - 1), true, false);
+        }
+      });
+    }
+
+    /* --------------------------------------------------------------------- */
+    /* F. SAFE BOOTSTRAP                                                     */
+    /* --------------------------------------------------------------------- */
+    function initCurriculumPage() {
+      try {
+        cacheDomNodes();
+        initAudienceWheel();
+        buildPhaseRail();
+        renderPhaseGraph();
+        renderWeekTabs();
+        renderActiveWeekCard();
+        renderAllCardsView();
+        renderMarquee();
+        renderIndexPhaseFilters();
+        renderCurriculumIndex();
+        buildPptSlideRail();
+        renderPptSlideRail();
+        applyHeroMetaHighlight(0);
+        initSpotlight();
+        initScrollReveal();
+        initOffscreenPausing();
+        initKeyboardNav();
+        updateStickyFit();
+        updateScrollEffects();
+
+        window.addEventListener('scroll', scheduleScrollEffects, { passive: true });
+        window.addEventListener('resize', scheduleResizeEffects, { passive: true });
+      } catch (err) {
+        console.error('Curriculum initialization error:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCurriculumPage);
+    } else {
+      initCurriculumPage();
+    }
+  </script>
+</body>
+</html>
