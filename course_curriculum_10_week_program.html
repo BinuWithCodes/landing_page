@@ -184,12 +184,17 @@
     .syllabus-code {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
       font-size: 0.84em;
-      padding: 0.08rem 0.38rem;
+      padding: 0.08rem 0.36rem;
       border-radius: 0.3rem;
       background-color: #EFF4FF;
       color: #1D4ED8;
       border: 1px solid #DBE7FE;
-      white-space: nowrap;
+      overflow-wrap: anywhere;
+    }
+    @media (min-width: 640px) {
+      .syllabus-code {
+        white-space: nowrap;
+      }
     }
 
     /* Outskill-inspired Scroll-Driven Radial Wheel animations */
@@ -225,12 +230,26 @@
       top: auto !important;
       height: auto !important;
       min-height: 0 !important;
-      padding-top: 2rem !important;
-      padding-bottom: 2rem !important;
+      padding-top: 2.25rem !important;
+      padding-bottom: 2.25rem !important;
     }
     #heroStickyStage.ppt-stage-unpinned {
       padding-top: 0 !important;
       padding-bottom: 0 !important;
+    }
+
+    @media (max-width: 767px) and (max-height: 740px) {
+      #wheelStickyStage {
+        padding-top: 0.65rem !important;
+        padding-bottom: 0.65rem !important;
+      }
+      #wheelStickyStage .wheel-heading {
+        font-size: 1.125rem !important;
+        margin-top: 0.2rem !important;
+      }
+      #wheelStickyStage .wheel-graphic-box {
+        max-width: 204px !important;
+      }
     }
 
     @media (min-width: 768px) and (max-height: 820px) {
@@ -361,7 +380,12 @@
       transition: opacity 0.4s var(--ease-out-expo);
     }
     .marquee-parallax-wrap.is-row-dimmed {
-      opacity: 0.5;
+      opacity: 0.72;
+    }
+    @media (min-width: 768px) {
+      .marquee-parallax-wrap.is-row-dimmed {
+        opacity: 0.55;
+      }
     }
     .marquee-parallax-wrap.is-row-active {
       opacity: 1;
@@ -457,9 +481,12 @@
 
       <!-- Mobile Menu Toggle -->
       <button
+        id="mobileMenuBtn"
         type="button"
         onclick="toggleMobileMenu()"
         aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
         class="md:hidden p-2 rounded-lg border border-hairline text-midnight-800 hover:bg-porcelain transition-colors"
       >
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -469,12 +496,12 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-hairline px-4 py-3 space-y-1">
-      <a href="#who-is-it-for" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Roles &amp; Outcomes</a>
-      <a href="#skill-graph" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Phase Map</a>
-      <a href="#curriculum-deck" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Weekly Syllabus</a>
-      <a href="#topics-marquee" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Core Stack</a>
-      <a href="#full-index" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">10-Week Index</a>
+    <div id="mobileMenu" class="hidden md:hidden bg-surface border-t border-hairline px-4 py-3 space-y-1 shadow-lg">
+      <a href="#who-is-it-for" onclick="closeMobileMenu()" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Roles &amp; Outcomes</a>
+      <a href="#skill-graph" onclick="closeMobileMenu()" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Phase Map</a>
+      <a href="#curriculum-deck" onclick="closeMobileMenu()" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Weekly Syllabus</a>
+      <a href="#topics-marquee" onclick="closeMobileMenu()" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">Core Stack</a>
+      <a href="#full-index" onclick="closeMobileMenu()" class="flex items-center min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium text-midnight-800 hover:bg-porcelain">10-Week Index</a>
     </div>
   </header>
 
@@ -485,28 +512,28 @@
     <!-- =================================================================== -->
     <section id="hero-slide" class="relative bg-surface border-b border-hairline overflow-x-clip md:h-[205vh]">
       <div id="heroStickyStage" class="md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center overflow-x-clip">
-        <!-- Subtle Architectural Top Glow (Parallax Layer Clipped Independently) -->
+        <!-- Subtle Architectural Top Glow (Parallax Layer Anchored to Section) -->
         <div class="pointer-events-none absolute inset-0 overflow-hidden">
-          <div data-parallax="-0.38" class="absolute -top-24 right-0 w-[340px] sm:w-[460px] h-[340px] sm:h-[460px] rounded-full bg-cobalt-100/70 blur-[100px]"></div>
-          <div data-parallax="0.28" class="absolute -bottom-28 -left-20 w-[260px] sm:w-[340px] h-[260px] sm:h-[340px] rounded-full bg-coral-100/55 blur-[95px]"></div>
+          <div data-parallax="-0.45" data-parallax-anchor="hero-slide" class="absolute -top-24 right-0 w-[340px] sm:w-[460px] h-[340px] sm:h-[460px] rounded-full bg-cobalt-100/75 blur-[95px]"></div>
+          <div data-parallax="0.35" data-parallax-anchor="hero-slide" class="absolute -bottom-28 -left-20 w-[260px] sm:w-[340px] h-[260px] sm:h-[340px] rounded-full bg-coral-100/60 blur-[90px]"></div>
         </div>
 
-        <div class="hero-inner-pad relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-12 lg:py-14">
-          <div class="max-w-4xl">
-            <p class="hero-reveal inline-flex items-center gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] sm:tracking-[0.18em] text-cobalt-600 font-semibold" style="animation-delay: 0.05s">
-              <span class="w-1.5 h-1.5 rounded-full bg-coral-500"></span>
-              10-Week Sprint · 88.5 Total Hours · Mon–Sat (Sundays Off)
+        <div class="hero-inner-pad relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14">
+          <div data-parallax="-0.12" data-parallax-anchor="hero-slide" class="max-w-4xl">
+            <p class="hero-reveal inline-flex items-center gap-2 text-[10.5px] sm:text-xs font-mono uppercase tracking-[0.14em] sm:tracking-[0.18em] text-cobalt-600 font-semibold" style="animation-delay: 0.05s">
+              <span class="w-1.5 h-1.5 rounded-full bg-coral-500 shrink-0"></span>
+              <span>10-Week Sprint · 88.5 Hrs · Mon–Sat</span>
             </p>
 
-            <h1 class="hero-reveal mt-4 font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-[-0.035em] text-midnight-950 leading-[1.08]" style="animation-delay: 0.14s">
+            <h1 class="hero-reveal mt-3.5 sm:mt-4 font-display text-[1.75rem] sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-[-0.035em] text-midnight-950 leading-[1.1] sm:leading-[1.08]" style="animation-delay: 0.14s">
               From Python &amp; RAG foundations to production AI architecture.
             </h1>
 
-            <p class="hero-reveal hero-subcopy mt-4 sm:mt-5 text-sm sm:text-lg text-midnight-500 leading-relaxed max-w-2xl" style="animation-delay: 0.24s">
+            <p class="hero-reveal hero-subcopy mt-3.5 sm:mt-5 text-sm sm:text-lg text-midnight-500 leading-relaxed max-w-2xl" style="animation-delay: 0.24s">
               A strict 10-week syllabus built around one evolving monorepo (<code class="syllabus-code">genai-platform/</code>)—spanning Foundations, Retrieval, Automation, Agents, Multi-Agent Systems, Quality, Customisation, Architecture, and Capstone Design Defence.
             </p>
 
-            <div class="hero-reveal hero-cta-row mt-6 sm:mt-7 flex flex-wrap items-center gap-3" style="animation-delay: 0.34s">
+            <div class="hero-reveal hero-cta-row mt-5 sm:mt-7 flex flex-wrap items-center gap-2.5 sm:gap-3" style="animation-delay: 0.34s">
               <a href="#curriculum-deck" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-midnight-950 text-white text-xs sm:text-sm font-semibold hover:bg-cobalt-600 transition-colors">
                 <span>Explore Weekly Syllabus</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
@@ -519,7 +546,7 @@
           </div>
 
           <!-- 4-Column Outskill-Style Hairline Metadata Strip (Scroll-Highlighted Sequentially) -->
-          <div id="heroMetaGrid" class="hero-reveal mt-8 sm:mt-11 lg:mt-14 grid grid-cols-2 md:grid-cols-4 border-t border-b border-hairline" style="animation-delay: 0.42s">
+          <div id="heroMetaGrid" class="hero-reveal mt-7 sm:mt-11 lg:mt-14 grid grid-cols-2 md:grid-cols-4 border-t border-b border-hairline" style="animation-delay: 0.42s">
             <div data-hero-meta="0" onclick="focusHeroMeta(0)" class="hero-meta-cell py-3.5 sm:py-5 px-3 sm:px-5">
               <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em] text-midnight-400">Duration</p>
               <p class="mt-1 sm:mt-1.5 font-display text-sm sm:text-lg lg:text-xl font-bold text-midnight-950">10 Weeks · 88.5 hrs</p>
@@ -544,38 +571,39 @@
     <!-- =================================================================== -->
     <!-- 2B. WHO IS THIS COURSE FOR & WHAT YOU WILL BECOME (SCROLL WHEEL)    -->
     <!-- =================================================================== -->
-    <section id="who-is-it-for" class="relative bg-midnight-950 text-porcelain border-b border-midnight-800 h-[250vh] sm:h-[280vh] lg:h-[320vh] overflow-x-clip">
+    <section id="who-is-it-for" class="relative bg-midnight-950 text-porcelain border-b border-midnight-800 h-[240vh] sm:h-[280vh] lg:h-[320vh] overflow-x-clip">
       <!-- Sticky Viewport Stage Active Across Mobile, Preview Pane & Desktop -->
-      <div id="wheelStickyStage" class="sticky top-14 md:top-16 min-h-[calc(100vh-3.5rem)] md:min-h-[calc(100vh-4rem)] flex items-center py-5 sm:py-6 lg:py-0 overflow-x-clip">
+      <div id="wheelStickyStage" class="sticky top-14 md:top-16 min-h-[calc(100svh-3.5rem)] md:min-h-[calc(100vh-4rem)] flex items-center py-3 sm:py-6 lg:py-0">
         <!-- Subtle Radial Ambient Glow (Shifts Cobalt -> Coral as You Scroll + Parallax) -->
         <div class="pointer-events-none absolute inset-0 overflow-hidden">
-          <div id="wheelAmbientPrimary" data-parallax="-0.3" class="absolute top-1/2 right-1/4 -translate-y-1/2 w-[340px] sm:w-[480px] h-[340px] sm:h-[480px] rounded-full bg-cobalt-600/15 blur-[110px] transition-colors duration-700"></div>
-          <div data-parallax="0.24" class="absolute bottom-0 left-0 w-[220px] sm:w-[300px] h-[220px] sm:h-[300px] rounded-full bg-coral-500/10 blur-[90px]"></div>
+          <div class="absolute top-1/2 right-1/4 -translate-y-1/2">
+            <div id="wheelAmbientPrimary" data-parallax="-0.38" data-parallax-anchor="who-is-it-for" class="w-[340px] sm:w-[480px] h-[340px] sm:h-[480px] rounded-full bg-cobalt-600/20 blur-[110px] transition-colors duration-700"></div>
+          </div>
+          <div data-parallax="0.32" data-parallax-anchor="who-is-it-for" class="absolute bottom-0 left-0 w-[220px] sm:w-[300px] h-[220px] sm:h-[300px] rounded-full bg-coral-500/15 blur-[90px]"></div>
         </div>
         <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 lg:gap-8 items-center">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-5 md:gap-6 lg:gap-8 items-center">
 
             <!-- Left Column: Eyebrow, Bold Outskill-Style Headline & Dual Pill Groups -->
-            <div class="md:col-span-5 space-y-2.5 sm:space-y-4 lg:space-y-5">
+            <div class="md:col-span-5 space-y-2 sm:space-y-4 lg:space-y-5">
               <div>
-                <p id="wheelSectionEyebrow" class="text-[10px] sm:text-xs font-mono uppercase tracking-[0.18em] text-cobalt-400 font-semibold transition-colors duration-300">
+                <p id="wheelSectionEyebrow" class="text-[10px] sm:text-xs font-mono uppercase tracking-[0.16em] sm:tracking-[0.18em] text-cobalt-400 font-semibold transition-colors duration-300">
                   Who Is This Course For → What You Will Become
                 </p>
-                <h2 class="wheel-heading mt-1.5 sm:mt-2.5 font-display text-xl sm:text-3xl md:text-4xl lg:text-[3rem] font-bold tracking-[-0.03em] text-white leading-[1.08]">
+                <h2 class="wheel-heading mt-1 sm:mt-2.5 font-display text-xl sm:text-3xl md:text-4xl lg:text-[3rem] font-bold tracking-[-0.03em] text-white leading-[1.1] sm:leading-[1.08]">
                   Where you start.<br />
-                  The AI engineer<br class="hidden sm:inline" />
-                  you become.
+                  The AI engineer <br class="hidden sm:inline" />you become.
                 </h2>
-                <p class="mt-1.5 sm:mt-2.5 text-xs sm:text-sm lg:text-base text-midnight-400 leading-relaxed max-w-md">
+                <p class="hidden sm:block mt-2.5 text-sm lg:text-base text-midnight-400 leading-relaxed max-w-md">
                   Scroll to rotate through the entry profiles and the exact production roles this 10-week curriculum builds toward.
                 </p>
               </div>
 
               <!-- Two-Row Outskill-Inspired Selector Pill Grid -->
-              <div class="space-y-3 pt-0.5">
+              <div class="space-y-2 sm:space-y-3 pt-0.5">
                 <!-- Group 1: Who Is This Course For -->
                 <div>
-                  <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-cobalt-400 font-semibold mb-1.5">
+                  <p class="text-[9.5px] sm:text-[11px] font-mono uppercase tracking-[0.15em] text-cobalt-400 font-semibold mb-1 sm:mb-1.5">
                     Who Is This Course For
                   </p>
                   <div id="audienceForPills" role="tablist" aria-label="Who Is This Course For" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
@@ -583,7 +611,7 @@
 
                 <!-- Group 2: What You Will Become -->
                 <div>
-                  <p class="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.16em] text-coral-400 font-semibold mb-1.5">
+                  <p class="text-[9.5px] sm:text-[11px] font-mono uppercase tracking-[0.15em] text-coral-400 font-semibold mb-1 sm:mb-1.5">
                     What You Will Become
                   </p>
                   <div id="audienceBecomePills" role="tablist" aria-label="What You Will Become" class="flex flex-wrap gap-1.5 sm:gap-2"></div>
@@ -591,17 +619,18 @@
               </div>
 
               <!-- Active Stage Curriculum Readout + Scroll Indicator Dots -->
-              <div class="pt-3 border-t border-midnight-800/90 space-y-2 max-w-md">
+              <div class="pt-2 sm:pt-3 border-t border-midnight-800/90 space-y-1.5 sm:space-y-2 max-w-md">
                 <div class="flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.14em]">
                   <span id="wheelStageCounter" class="text-cobalt-400 font-semibold">01 / 06 · Entry Profile</span>
                   <span id="wheelStageMeta" class="text-midnight-400 truncate">Weeks 1–10 · Guided Ramp</span>
                 </div>
-                <p id="wheelStageSummary" class="text-xs sm:text-sm text-midnight-300 leading-relaxed line-clamp-3 sm:line-clamp-none min-h-0 sm:min-h-[3.25rem]"></p>
+                <p id="wheelStageSummary" class="text-[11.5px] sm:text-sm text-midnight-300 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-none min-h-0 sm:min-h-[3.25rem]"></p>
                 <div class="flex items-center justify-between pt-0.5">
                   <div id="wheelStepDots" class="flex items-center gap-1.5 sm:gap-2" aria-label="Wheel Stages"></div>
                   <div class="flex items-center gap-2">
-                    <span class="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-midnight-500">
-                      <span>Scroll or click</span>
+                    <span class="inline-flex items-center gap-1 text-[10px] font-mono text-midnight-400 sm:text-midnight-500">
+                      <span class="sm:hidden">Scroll / swipe</span>
+                      <span class="hidden sm:inline">Scroll or click</span>
                       <svg class="w-3 h-3 animate-bounce text-midnight-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                     </span>
                     <button type="button" onclick="stepWheelStage(-1)" aria-label="Previous role" class="w-7 h-7 rounded-lg border border-midnight-700 bg-midnight-900/80 text-midnight-300 hover:text-white hover:border-midnight-500 flex items-center justify-center transition-colors">
@@ -616,8 +645,8 @@
             </div>
 
             <!-- Right Column: Outskill-Style 6-Wedge Scroll-Driven Radial Wheel -->
-            <div class="md:col-span-7 flex items-center justify-center p-2 sm:p-0">
-              <div class="wheel-graphic-box relative w-full max-w-[200px] sm:max-w-[300px] md:max-w-[380px] lg:max-w-[490px] aspect-square select-none">
+            <div class="md:col-span-7 flex items-center justify-center pt-1 sm:p-0">
+              <div data-parallax="0.14" data-parallax-anchor="who-is-it-for" class="wheel-graphic-box relative w-full max-w-[224px] min-[390px]:max-w-[244px] sm:max-w-[300px] md:max-w-[380px] lg:max-w-[490px] aspect-square select-none touch-pan-y">
                 <svg id="audienceWheelSvg" viewBox="0 0 560 560" class="w-full h-full overflow-visible" role="img" aria-label="Scroll-driven 6-stage radial wheel from Beginners, Software Developers, and Freelancers to GenAI Architect/Engineer, FDE, and AI-Assisted SDE">
                   <defs id="wheelSvgDefs">
                     <!-- Directional Luminous Wedge Gradient (Who It's For — Electric Cobalt) -->
@@ -681,20 +710,20 @@
                   <g id="wheelLabelsGroup"></g>
 
                   <!-- Inner Recessed Double Circular Hub (Outskill Center Dial Aesthetic) -->
-                  <circle cx="280" cy="280" r="145" fill="#070B14" stroke="#172038" stroke-width="2" />
-                  <circle cx="280" cy="280" r="134" fill="#0A101E" stroke="#243256" stroke-width="1.25" />
+                  <circle cx="280" cy="280" r="147" fill="#070B14" stroke="#172038" stroke-width="2" />
+                  <circle cx="280" cy="280" r="140" fill="#0A101E" stroke="#243256" stroke-width="1.25" />
                 </svg>
 
                 <!-- Centered HTML Hub Overlay for Crisp Typography -->
                 <div class="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <div id="wheelHubContent" class="w-[46%] max-w-[230px] text-center px-1.5">
-                    <p id="hubEyebrow" class="font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-cobalt-400 font-semibold">
+                  <div id="wheelHubContent" class="w-[45%] max-w-[230px] text-center px-1 sm:px-2">
+                    <p id="hubEyebrow" class="font-mono text-[7.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] text-cobalt-400 font-semibold leading-none">
                       WHO THIS IS FOR
                     </p>
-                    <h3 id="hubTitle" class="mt-1.5 font-display text-base sm:text-xl lg:text-[1.65rem] font-bold tracking-[-0.02em] text-white leading-tight">
+                    <h3 id="hubTitle" class="mt-1 sm:mt-1.5 font-display text-[11.5px] sm:text-xl lg:text-[1.65rem] font-bold tracking-[-0.02em] text-white leading-[1.15]">
                       Beginners
                     </h3>
-                    <p id="hubSub" class="mt-1.5 text-[11px] sm:text-xs lg:text-sm text-midnight-400 font-medium leading-snug">
+                    <p id="hubSub" class="mt-0.5 sm:mt-1.5 text-[9px] sm:text-xs lg:text-sm text-midnight-400 font-medium leading-tight">
                       Zero to production AI builder
                     </p>
                   </div>
@@ -711,11 +740,11 @@
     <!-- 3. INTERACTIVE PHASE CONNECTION GRAPH (SCROLL-DRIVEN PPT SLIDE)     -->
     <!-- =================================================================== -->
     <section id="skill-graph" class="relative bg-midnight-900 text-porcelain border-b border-midnight-800 md:h-[280vh] overflow-x-clip">
-      <div id="phaseStickyStage" class="md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center md:py-6 overflow-x-clip">
+      <div id="phaseStickyStage" class="md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center py-12 md:py-6">
         <!-- Parallax Architectural Grid & Ambient Depth -->
         <div class="pointer-events-none absolute inset-0 overflow-hidden">
-          <div data-parallax="-0.3" class="absolute -inset-y-24 inset-x-0 bg-arch-grid opacity-90"></div>
-          <div data-parallax="0.24" class="absolute -top-24 left-1/3 w-[420px] h-[420px] rounded-full bg-cobalt-600/15 blur-[110px]"></div>
+          <div data-parallax="-0.34" data-parallax-anchor="skill-graph" class="absolute -inset-y-24 inset-x-0 bg-arch-grid opacity-95"></div>
+          <div data-parallax="0.3" data-parallax-anchor="skill-graph" class="absolute -top-24 left-1/3 w-[320px] sm:w-[420px] h-[320px] sm:h-[420px] rounded-full bg-cobalt-600/20 blur-[110px]"></div>
         </div>
         <!-- Cursor-follow spotlight -->
         <div id="graphSpotlight" class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"></div>
@@ -758,10 +787,10 @@
     <!-- 4. INTERACTIVE 10-WEEK SYLLABUS DECK (SCROLL-DRIVEN PPT SLIDE)      -->
     <!-- =================================================================== -->
     <section id="curriculum-deck" class="relative bg-porcelain border-b border-hairline md:h-[340vh] overflow-x-clip">
-      <div id="deckStickyStage" class="md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center md:py-5 overflow-x-clip">
+      <div id="deckStickyStage" class="md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center py-12 md:py-5">
         <!-- Subtle Parallax Background Accent -->
         <div class="pointer-events-none absolute inset-0 overflow-hidden">
-          <div data-parallax="-0.3" class="absolute top-10 right-0 w-[380px] h-[380px] rounded-full bg-cobalt-100/60 blur-[100px]"></div>
+          <div data-parallax="-0.35" data-parallax-anchor="curriculum-deck" class="absolute top-10 right-0 w-[300px] sm:w-[380px] h-[300px] sm:h-[380px] rounded-full bg-cobalt-100/70 blur-[100px]"></div>
         </div>
 
         <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -775,7 +804,8 @@
                 From Foundations to Design Defence.
               </h2>
               <p class="mt-1 text-xs sm:text-sm lg:text-base text-midnight-500 max-w-2xl">
-                Tap a week (<kbd class="font-mono text-xs px-1.5 py-0.5 bg-surface border border-hairline rounded">←</kbd> / <kbd class="font-mono text-xs px-1.5 py-0.5 bg-surface border border-hairline rounded">→</kbd>) to inspect its module focus, hands-on outputs, and monorepo milestone.
+                <span class="md:hidden">Tap a pill or swipe the card to inspect each week's focus, outputs, and monorepo milestone.</span>
+                <span class="hidden md:inline">Tap a week (<kbd class="font-mono text-xs px-1.5 py-0.5 bg-surface border border-hairline rounded">←</kbd> / <kbd class="font-mono text-xs px-1.5 py-0.5 bg-surface border border-hairline rounded">→</kbd>) to inspect its module focus, hands-on outputs, and monorepo milestone.</span>
               </p>
             </div>
 
@@ -834,11 +864,13 @@
     <!-- =================================================================== -->
     <!-- 5. DUAL-ROW INFINITE CORE STACK MARQUEE                             -->
     <!-- =================================================================== -->
-    <section id="topics-marquee" class="relative py-16 sm:py-24 bg-surface border-b border-hairline overflow-hidden">
-      <div data-parallax="0.28" class="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-coral-100/50 blur-[90px]"></div>
-      <div data-parallax="-0.24" class="pointer-events-none absolute -right-24 top-1/3 w-[300px] h-[300px] rounded-full bg-cobalt-100/50 blur-[90px]"></div>
+    <section id="topics-marquee" class="relative py-14 sm:py-24 bg-surface border-b border-hairline overflow-hidden">
+      <div class="pointer-events-none absolute -left-24 top-1/2 -translate-y-1/2">
+        <div data-parallax="0.34" data-parallax-anchor="topics-marquee" class="w-[280px] sm:w-[320px] h-[280px] sm:h-[320px] rounded-full bg-coral-100/60 blur-[90px]"></div>
+      </div>
+      <div data-parallax="-0.28" data-parallax-anchor="topics-marquee" class="pointer-events-none absolute -right-24 top-1/3 w-[260px] sm:w-[300px] h-[260px] sm:h-[300px] rounded-full bg-cobalt-100/60 blur-[90px]"></div>
 
-      <div data-parallax="0.08" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div data-parallax="0.14" data-parallax-anchor="topics-marquee" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-7 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
         <div>
           <p class="text-xs font-mono uppercase tracking-[0.18em] text-cobalt-600 font-semibold">
             Audited December 2026 Stack
@@ -863,48 +895,50 @@
     <!-- =================================================================== -->
     <!-- 6. 10-WEEK CURRICULUM INDEX WITH EXPANDABLE MON–SUN DAY-WISE VIEW   -->
     <!-- =================================================================== -->
-    <section id="full-index" class="relative py-16 sm:py-24 bg-porcelain overflow-x-clip">
-      <div data-parallax="-0.22" class="pointer-events-none absolute top-12 right-0 w-[340px] h-[340px] rounded-full bg-cobalt-100/40 blur-[100px]"></div>
+    <section id="full-index" class="relative py-14 sm:py-24 bg-porcelain overflow-x-clip">
+      <div data-parallax="-0.26" data-parallax-anchor="full-index" class="pointer-events-none absolute top-12 right-0 w-[280px] sm:w-[340px] h-[280px] sm:h-[340px] rounded-full bg-cobalt-100/45 blur-[100px]"></div>
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div data-parallax="0.06" class="reveal-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div>
-            <p class="text-xs font-mono uppercase tracking-[0.18em] text-cobalt-600 font-semibold">
-              Full Day-by-Day Syllabus · 88.5 Hours
-            </p>
-            <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-midnight-950">
-              10-Week Curriculum Index
-            </h2>
-            <p class="mt-2 text-sm sm:text-base text-midnight-500 max-w-2xl">
-              Click <span class="font-semibold text-midnight-900">Open</span> on any week to expand its exact Mon–Sat schedule, time blocks, focus topics, and monorepo deliverables.
-            </p>
-          </div>
+        <div data-parallax="0.1" data-parallax-anchor="full-index">
+          <div class="reveal-on-scroll flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-[0.18em] text-cobalt-600 font-semibold">
+                Full Day-by-Day Syllabus · 88.5 Hours
+              </p>
+              <h2 class="mt-2 font-display text-2xl sm:text-4xl font-bold tracking-[-0.025em] text-midnight-950">
+                10-Week Curriculum Index
+              </h2>
+              <p class="mt-2 text-xs sm:text-base text-midnight-500 max-w-2xl">
+                Click <span class="font-semibold text-midnight-900">Open</span> on any week to expand its exact Mon–Sat schedule, time blocks, focus topics, and monorepo deliverables.
+              </p>
+            </div>
 
-          <button
-            type="button"
-            onclick="toggleAllIndexWeeks()"
-            class="self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-hairline text-xs font-semibold text-midnight-800 hover:border-cobalt-500 hover:text-cobalt-700 transition-colors"
-          >
-            <svg class="w-4 h-4 text-cobalt-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
-            </svg>
-            <span id="toggleAllDaysLabel">Expand All Days</span>
-          </button>
+            <button
+              type="button"
+              onclick="toggleAllIndexWeeks()"
+              class="self-start lg:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-surface border border-hairline text-xs font-semibold text-midnight-800 hover:border-cobalt-500 hover:text-cobalt-700 transition-colors"
+            >
+              <svg class="w-4 h-4 text-cobalt-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
+              </svg>
+              <span id="toggleAllDaysLabel">Expand All Days</span>
+            </button>
+          </div>
         </div>
 
         <!-- Phase Filter Pills -->
-        <div id="indexPhaseFilters" class="reveal-on-scroll mt-6 flex flex-wrap gap-2"></div>
+        <div id="indexPhaseFilters" class="reveal-on-scroll mt-5 sm:mt-6 flex flex-wrap gap-1.5 sm:gap-2"></div>
 
         <!-- 10-Week Expandable Table -->
-        <div class="reveal-on-scroll mt-6 rounded-2xl border border-hairline bg-surface shadow-sm overflow-hidden">
+        <div class="reveal-on-scroll mt-5 sm:mt-6 rounded-2xl border border-hairline bg-surface shadow-sm overflow-hidden">
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
+            <table class="w-full table-fixed sm:table-auto text-left border-collapse">
               <thead>
                 <tr class="bg-midnight-950 text-white text-[11px] font-mono uppercase tracking-[0.14em]">
-                  <th class="py-3 sm:py-3.5 px-2.5 sm:px-5 w-11 sm:w-16 text-center">Wk</th>
+                  <th class="py-3 sm:py-3.5 px-2 sm:px-5 w-10 sm:w-16 text-center">Wk</th>
                   <th class="py-3 sm:py-3.5 px-3 sm:px-5 w-36 sm:w-40 hidden sm:table-cell">Phase</th>
-                  <th class="py-3 sm:py-3.5 px-3 sm:px-5">Module Focus</th>
+                  <th class="py-3 sm:py-3.5 px-2.5 sm:px-5">Module Focus</th>
                   <th class="py-3 sm:py-3.5 px-3 sm:px-5 w-28 text-right hidden md:table-cell">Hours</th>
-                  <th class="py-3 sm:py-3.5 px-2.5 sm:px-5 w-20 sm:w-28 text-right">Schedule</th>
+                  <th class="py-3 sm:py-3.5 px-2.5 sm:px-5 w-[76px] sm:w-28 text-right">Schedule</th>
                 </tr>
               </thead>
               <tbody id="curriculumIndexBody" class="divide-y divide-hairline text-sm"></tbody>
@@ -945,11 +979,11 @@
   </aside>
 
   <!-- Compact Floating PPT Slide Bar (Laptops & Smartphones) -->
-  <div id="pptSlideCompactBar" aria-label="Mobile Presentation Slide Navigation" class="fixed bottom-3 right-3 z-40 min-[1420px]:hidden flex items-center gap-1 px-2 py-1.5 rounded-full border backdrop-blur-md transition-colors duration-300">
+  <div id="pptSlideCompactBar" aria-label="Mobile Presentation Slide Navigation" class="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-3 z-40 min-[1420px]:hidden flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-2 py-1 sm:py-1.5 rounded-full border backdrop-blur-md transition-colors duration-300">
     <button type="button" onclick="stepPptSlide(-1)" aria-label="Previous slide" class="ppt-rail-btn w-7 h-7 rounded-full flex items-center justify-center">
       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" /></svg>
     </button>
-    <span id="pptCompactLabel" class="px-1.5 font-mono text-[11px] font-semibold text-midnight-800 whitespace-nowrap select-none">01/06 · Overview</span>
+    <span id="pptCompactLabel" class="px-1 sm:px-1.5 font-mono text-[10px] sm:text-[11px] font-semibold text-midnight-800 whitespace-nowrap select-none">01/06 · Overview</span>
     <button type="button" onclick="stepPptSlide(1)" aria-label="Next slide" class="ppt-rail-btn w-7 h-7 rounded-full flex items-center justify-center">
       <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
     </button>
@@ -1418,13 +1452,19 @@
     }
 
     /* Mobile nav helpers */
+    function setMobileMenuState(isOpen) {
+      const el = document.getElementById('mobileMenu');
+      const btn = document.getElementById('mobileMenuBtn');
+      if (el) el.classList.toggle('hidden', !isOpen);
+      if (btn) btn.setAttribute('aria-expanded', String(isOpen));
+    }
     function toggleMobileMenu() {
       const el = document.getElementById('mobileMenu');
-      if (el) el.classList.toggle('hidden');
+      if (!el) return;
+      setMobileMenuState(el.classList.contains('hidden'));
     }
     function closeMobileMenu() {
-      const el = document.getElementById('mobileMenu');
-      if (el) el.classList.add('hidden');
+      setMobileMenuState(false);
     }
 
     /* --------------------------------------------------------------------- */
@@ -1507,7 +1547,7 @@
         wedgesGroup.appendChild(wedge);
 
         const arcPath = document.createElementNS(svgNS, 'path');
-        const textRadius = isBottomArc ? 256 : 248;
+        const textRadius = isBottomArc ? 258 : 250;
         arcPath.setAttribute('id', `wheelRimArc-${i}`);
         arcPath.setAttribute('data-wheel-arc', 'true');
         arcPath.setAttribute('d', describeTextArc(cx, cy, textRadius, baseStart + 2, baseEnd - 2, isBottomArc));
@@ -1515,7 +1555,7 @@
         svgDefs.appendChild(arcPath);
 
         const textEl = document.createElementNS(svgNS, 'text');
-        textEl.setAttribute('class', 'wheel-rim-label font-sans text-[13.5px] font-medium tracking-wide');
+        textEl.setAttribute('class', 'wheel-rim-label font-sans text-[15px] sm:text-[13.5px] font-medium tracking-wide');
         textEl.setAttribute('data-stage-label', String(i));
         textEl.setAttribute('fill', '#647496');
         textEl.addEventListener('click', () => scrollToWheelStage(i));
@@ -1548,7 +1588,7 @@
             data-wheel-pill="${idx}"
             aria-selected="false"
             onclick="scrollToWheelStage(${idx})"
-            class="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 bg-midnight-900/75 text-midnight-400 border-midnight-700 hover:border-midnight-400 hover:text-white"
+            class="px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-semibold border transition-all duration-300 bg-midnight-900/75 text-midnight-400 border-midnight-700 hover:border-midnight-400 hover:text-white"
           >
             ${stage.pill}
           </button>
@@ -1580,9 +1620,9 @@
     }
 
     function updateWheelControlsState(stageIdx) {
-      const inactivePill = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 bg-midnight-900/75 text-midnight-400 border-midnight-700 hover:border-midnight-400 hover:text-white';
-      const activeForPill = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 bg-cobalt-600 text-white border-cobalt-400 shadow-[0_0_24px_rgba(37,99,235,0.48)]';
-      const activeBecomePill = 'px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all duration-300 bg-coral-500 text-white border-coral-400 shadow-[0_0_24px_rgba(249,115,22,0.45)]';
+      const inactivePill = 'px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-semibold border transition-all duration-300 bg-midnight-900/75 text-midnight-400 border-midnight-700 hover:border-midnight-400 hover:text-white';
+      const activeForPill = 'px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-semibold border transition-all duration-300 bg-cobalt-600 text-white border-cobalt-400 shadow-[0_0_24px_rgba(37,99,235,0.48)]';
+      const activeBecomePill = 'px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-semibold border transition-all duration-300 bg-coral-500 text-white border-coral-400 shadow-[0_0_24px_rgba(249,115,22,0.45)]';
 
       wheelPillEls.forEach((btn) => {
         const idx = Number(btn.getAttribute('data-wheel-pill'));
@@ -1626,8 +1666,8 @@
         beamTip.setAttribute('fill', isBecome ? '#FDBA74' : '#93C5FD');
       }
       if (ambient) {
-        ambient.className = `absolute top-1/2 right-1/4 -translate-y-1/2 w-[340px] sm:w-[480px] h-[340px] sm:h-[480px] rounded-full blur-[110px] transition-colors duration-700 ${
-          isBecome ? 'bg-coral-500/15' : 'bg-cobalt-600/15'
+        ambient.className = `w-[340px] sm:w-[480px] h-[340px] sm:h-[480px] rounded-full blur-[110px] transition-colors duration-700 ${
+          isBecome ? 'bg-coral-500/20' : 'bg-cobalt-600/20'
         }`;
       }
 
@@ -1649,7 +1689,7 @@
 
       if (hubEyebrow) {
         hubEyebrow.textContent = stageData.eyebrow;
-        hubEyebrow.className = `font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.2em] font-semibold transition-colors duration-300 ${
+        hubEyebrow.className = `font-mono text-[7.5px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.2em] font-semibold leading-none transition-colors duration-300 ${
           isBecome ? 'text-coral-400' : 'text-cobalt-400'
         }`;
       }
@@ -1743,12 +1783,22 @@
       if (performance.now() < wheelScrollLockUntil) return;
       const section = document.getElementById('who-is-it-for');
       const scrollableDistance = cachedScrollRanges.wheel;
-      if (!section || scrollableDistance <= 80) return;
+      if (!section) return;
 
       const rect = section.getBoundingClientRect();
       const stickyOffset = getStickyOffset();
-      const rawProgress = (stickyOffset - rect.top) / scrollableDistance;
-      const clamped = Math.min(1, Math.max(0, rawProgress));
+      let clamped = 0;
+
+      if (scrollableDistance > 80) {
+        const rawProgress = (stickyOffset - rect.top) / scrollableDistance;
+        clamped = Math.min(1, Math.max(0, rawProgress));
+      } else {
+        const vh = window.innerHeight || 700;
+        if (rect.bottom < 0 || rect.top > vh) return;
+        const travel = Math.max(1, rect.height - vh * 0.25);
+        const rawProgress = (vh * 0.55 - rect.top) / travel;
+        clamped = Math.min(1, Math.max(0, rawProgress));
+      }
 
       const desiredAngle = clamped * 300;
       const nextStage = Math.min(WHEEL_STAGES.length - 1, Math.round(desiredAngle / 60));
@@ -1833,13 +1883,13 @@
             type="button"
             data-phase-idx="${idx}"
             onclick="selectPhase('${phase.id}', false)"
-            class="group text-left rounded-xl p-2.5 sm:p-3 border transition-all duration-300 bg-midnight-950/60 border-midnight-800 text-midnight-400 hover:border-midnight-600 hover:text-white opacity-55 hover:opacity-100"
+            class="group text-left rounded-xl p-2 sm:p-3 border transition-all duration-300 bg-midnight-950/60 border-midnight-800 text-midnight-400 hover:border-midnight-600 hover:text-white opacity-55 hover:opacity-100"
           >
             <div class="flex items-center justify-between text-[10px] font-mono">
               <span data-phase-num class="text-midnight-500">${phase.num}</span>
               <span class="text-midnight-500">W${phase.weeks.join('–')}</span>
             </div>
-            <p class="mt-1 font-display text-xs sm:text-sm font-bold truncate">${phase.name}</p>
+            <p class="mt-1 font-display text-[11px] sm:text-sm font-bold leading-tight truncate">${phase.name}</p>
           </button>
         `
       ).join('');
@@ -1849,9 +1899,9 @@
     function updatePhaseRailState(activeIdx) {
       if (!phaseRailButtons.length) buildPhaseRail();
 
-      const clsCurrent = 'group text-left rounded-xl p-2.5 sm:p-3 border transition-all duration-300 bg-cobalt-600/25 border-cobalt-400 text-white node-pulse scale-[1.03] shadow-[0_0_24px_rgba(59,130,246,0.32)] ring-1 ring-cobalt-400/50';
-      const clsDone = 'group text-left rounded-xl p-2.5 sm:p-3 border transition-all duration-300 bg-midnight-950/90 border-cobalt-700/60 text-midnight-200 hover:border-cobalt-400 opacity-85 hover:opacity-100';
-      const clsPending = 'group text-left rounded-xl p-2.5 sm:p-3 border transition-all duration-300 bg-midnight-950/60 border-midnight-800 text-midnight-400 hover:border-midnight-600 hover:text-white opacity-55 hover:opacity-100';
+      const clsCurrent = 'group text-left rounded-xl p-2 sm:p-3 border transition-all duration-300 bg-cobalt-600/25 border-cobalt-400 text-white node-pulse scale-[1.02] sm:scale-[1.03] shadow-[0_0_24px_rgba(59,130,246,0.32)] ring-1 ring-cobalt-400/50';
+      const clsDone = 'group text-left rounded-xl p-2 sm:p-3 border transition-all duration-300 bg-midnight-950/90 border-cobalt-700/60 text-midnight-200 hover:border-cobalt-400 opacity-85 hover:opacity-100';
+      const clsPending = 'group text-left rounded-xl p-2 sm:p-3 border transition-all duration-300 bg-midnight-950/60 border-midnight-800 text-midnight-400 hover:border-midnight-600 hover:text-white opacity-55 hover:opacity-100';
 
       phaseRailButtons.forEach((btn) => {
         const idx = Number(btn.getAttribute('data-phase-idx'));
@@ -1890,9 +1940,9 @@
             </div>
             <h3 class="mt-1.5 font-display text-xl sm:text-2xl lg:text-3xl font-bold text-white">${activePhase.name}</h3>
             <p class="mt-2 text-xs sm:text-sm text-midnight-300 leading-relaxed">${activePhase.desc}</p>
-            <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-midnight-900 border border-midnight-700 font-mono text-[11px] sm:text-xs text-coral-400">
+            <div class="mt-3 inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 px-3 py-1.5 rounded-lg bg-midnight-900 border border-midnight-700 font-mono text-[11px] sm:text-xs text-coral-400 max-w-full">
               <span>Milestone:</span>
-              <span class="text-porcelain">${activePhase.output}</span>
+              <span class="text-porcelain break-words">${activePhase.output}</span>
             </div>
           </div>
           <div class="lg:col-span-7 grid grid-cols-1 ${phaseWeeks.length > 1 ? 'sm:grid-cols-2' : ''} gap-3 sm:gap-4">
@@ -2163,8 +2213,8 @@
               ${w.tags.map((t) => `<span class="px-2 py-0.5 rounded bg-porcelain border border-hairline font-mono text-[11px] text-midnight-700">${t}</span>`).join('')}
             </div>
           </div>
-          <div class="pt-3 border-t border-hairline flex items-center justify-between gap-2 text-xs">
-            <span class="font-mono text-coral-600 truncate">${w.milestone}</span>
+          <div class="pt-3 border-t border-hairline flex items-center justify-between gap-2 text-xs min-w-0">
+            <span class="font-mono text-coral-600 truncate min-w-0">${w.milestone}</span>
             <button type="button" onclick="jumpToWeekAndOpenIndex(${w.week})" class="shrink-0 font-semibold text-cobalt-700 hover:underline">
               Mon–Sat ↓
             </button>
@@ -2196,7 +2246,7 @@
         requestAnimationFrame(refreshLayoutMetrics);
       } else {
         if (section) section.className = 'relative bg-porcelain border-b border-hairline md:h-[340vh] overflow-x-clip';
-        if (stickyStage) stickyStage.className = 'md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center md:py-5 overflow-x-clip';
+        if (stickyStage) stickyStage.className = 'md:sticky md:top-16 md:min-h-[calc(100vh-4rem)] flex items-center py-12 md:py-5';
         if (btnDeck) btnDeck.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-midnight-950 text-white transition-colors';
         if (btnAll) btnAll.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold text-midnight-500 hover:text-midnight-950 transition-colors';
         if (tabsShell) tabsShell.classList.remove('hidden');
@@ -2386,7 +2436,7 @@
                 isOpen ? 'bg-cobalt-50/40' : ''
               } ${isScrollActive ? 'is-scroll-active' : ''}"
             >
-              <td class="py-3 sm:py-4 px-2.5 sm:px-5 text-center font-mono text-xs font-bold text-midnight-950">
+              <td class="py-3 sm:py-4 px-2 sm:px-5 text-center font-mono text-xs font-bold text-midnight-950 align-top sm:align-middle">
                 ${String(w.week).padStart(2, '0')}
               </td>
               <td class="py-3 sm:py-4 px-3 sm:px-5 hidden sm:table-cell">
@@ -2394,12 +2444,12 @@
                   ${w.phase}
                 </span>
               </td>
-              <td class="py-3 sm:py-4 px-3 sm:px-5">
+              <td class="py-3 sm:py-4 px-2.5 sm:px-5 min-w-0">
                 <span class="sm:hidden inline-flex items-center px-2 py-0.5 mb-1 rounded bg-porcelain border border-hairline font-mono text-[10px] font-semibold text-midnight-700">
                   ${w.phase} · ${w.hours}
                 </span>
-                <p class="font-display font-bold text-midnight-950 leading-snug text-xs sm:text-sm">${w.focusTitle}</p>
-                <p class="mt-0.5 text-[11px] sm:text-xs font-mono text-midnight-400">
+                <p class="font-display font-bold text-midnight-950 leading-snug text-xs sm:text-sm break-words">${w.focusTitle}</p>
+                <p class="mt-0.5 text-[11px] sm:text-xs font-mono text-midnight-400 break-words">
                   <span>Milestone: ${w.milestone}</span>
                   <span class="hidden sm:inline md:hidden text-cobalt-700 font-semibold"> · ${w.hours}</span>
                 </p>
@@ -2407,19 +2457,19 @@
               <td class="py-3 sm:py-4 px-3 sm:px-5 text-right font-mono text-xs font-semibold text-midnight-600 hidden md:table-cell">
                 ${w.hours}
               </td>
-              <td class="py-3 sm:py-4 px-2.5 sm:px-5 text-right">
+              <td class="py-3 sm:py-4 px-2 sm:px-5 text-right align-top sm:align-middle">
                 <button
                   type="button"
                   aria-expanded="${isOpen}"
                   onclick="event.stopPropagation(); toggleIndexWeek(${w.week})"
-                  class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
+                  class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold border transition-colors ${
                     isOpen
                       ? 'bg-midnight-950 text-white border-midnight-950'
                       : 'bg-surface text-cobalt-700 border-cobalt-200 hover:bg-cobalt-600 hover:text-white hover:border-cobalt-600'
                   }"
                 >
                   <span>${isOpen ? 'Close' : 'Open'}</span>
-                  <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                   </svg>
                 </button>
@@ -2430,18 +2480,42 @@
                 ? `
               <tr class="bg-porcelain/75">
                 <td colspan="5" class="p-0">
-                  <div class="daywise-panel-enter px-4 sm:px-6 py-5 border-t border-hairline">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div class="daywise-panel-enter px-3 sm:px-6 py-4 sm:py-5 border-t border-hairline">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 sm:mb-4">
                       <div class="flex items-center gap-2">
                         <span class="px-2 py-0.5 rounded bg-midnight-950 text-white font-mono text-[11px] font-semibold">
                           Week ${w.week} · Mon–Sat Schedule
                         </span>
                         <span class="font-mono text-xs text-midnight-500">${w.hours} total</span>
                       </div>
-                      <span class="font-mono text-xs text-coral-600">Milestone: ${w.milestone}</span>
+                      <span class="font-mono text-[11px] sm:text-xs text-coral-600 break-words">Milestone: ${w.milestone}</span>
                     </div>
 
-                    <div class="rounded-xl border border-hairline bg-surface overflow-x-auto">
+                    <!-- Mobile Stacked Day-Wise Cards (Zero Horizontal Scroll) -->
+                    <div class="sm:hidden space-y-2.5">
+                      ${w.days
+                        .map(
+                          (d) => `
+                          <div class="rounded-xl border border-hairline p-3 ${d.weekend ? 'bg-coral-50/55' : 'bg-surface'}">
+                            <div class="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-hairline/70">
+                              <span class="font-mono text-xs font-bold ${d.weekend ? 'text-coral-600' : 'text-midnight-950'}">${d.day}</span>
+                              <span class="font-mono text-[11px] px-2 py-0.5 rounded-md ${
+                                d.weekend ? 'bg-coral-100/70 text-coral-600 font-semibold' : 'bg-porcelain text-midnight-600'
+                              }">${d.time}</span>
+                            </div>
+                            <p class="text-xs text-midnight-700 leading-relaxed break-words">${formatInlineCode(d.focus)}</p>
+                            <div class="mt-2 pt-1.5 border-t border-hairline/60 flex items-start gap-1.5 text-[11px]">
+                              <span class="font-mono uppercase tracking-wider text-midnight-400 shrink-0 pt-0.5">Out:</span>
+                              <span class="font-medium text-midnight-900 leading-snug break-words">${formatInlineCode(d.output)}</span>
+                            </div>
+                          </div>
+                        `
+                        )
+                        .join('')}
+                    </div>
+
+                    <!-- Tablet & Desktop Day-Wise Table -->
+                    <div class="hidden sm:block rounded-xl border border-hairline bg-surface overflow-x-auto">
                       <table class="w-full text-left border-collapse text-xs sm:text-sm">
                         <thead>
                           <tr class="bg-midnight-900/5 border-b border-hairline font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.12em] text-midnight-500">
@@ -2499,6 +2573,8 @@
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let scrollTickPending = false;
     let resizeTickPending = false;
+    let lastViewportW = window.innerWidth || 1024;
+    let lastViewportH = window.innerHeight || 800;
     let activeHeroMetaIdx = 0;
     let heroScrollLockUntil = 0;
     let activePptSlideIdx = 0;
@@ -2523,10 +2599,15 @@
 
     function cacheDomNodes() {
       cachedHeroMetaCells = Array.from(document.querySelectorAll('[data-hero-meta]'));
-      cachedParallaxEls = Array.from(document.querySelectorAll('[data-parallax]')).map((el) => ({
-        el,
-        speed: parseFloat(el.getAttribute('data-parallax')) || 0,
-      }));
+      cachedParallaxEls = Array.from(document.querySelectorAll('[data-parallax]')).map((el) => {
+        const anchorId = el.getAttribute('data-parallax-anchor');
+        const anchor = (anchorId && document.getElementById(anchorId)) || el.closest('section') || el.parentElement;
+        return {
+          el,
+          anchor,
+          speed: parseFloat(el.getAttribute('data-parallax')) || 0,
+        };
+      });
       cachedSlideSections = PPT_SLIDES.map((s) => document.getElementById(s.id));
     }
 
@@ -2624,6 +2705,15 @@
         const heroTop = hero.getBoundingClientRect().top + window.scrollY - stickyOffset;
         const targetProg = (clamped + 0.5) / 4;
         smoothScrollTo(heroTop + scrollableDistance * targetProg);
+      } else {
+        const metaGrid = document.getElementById('heroMetaGrid');
+        if (metaGrid) {
+          const r = metaGrid.getBoundingClientRect();
+          const vh = window.innerHeight || 700;
+          if (r.bottom > vh - 16 || r.top < getStickyOffset()) {
+            smoothScrollTo(metaGrid.getBoundingClientRect().top + window.scrollY - getStickyOffset() - 24);
+          }
+        }
       }
     }
 
@@ -2724,6 +2814,7 @@
     function updateScrollEffects() {
       scrollTickPending = false;
       const vh = window.innerHeight || 800;
+      const vw = window.innerWidth || 1024;
       const stickyOffset = getStickyOffset();
 
       /* 1. Top reading progress bar (GPU scaleX, zero layout cost) */
@@ -2731,7 +2822,7 @@
       const bar = document.getElementById('scrollProgress');
       if (bar) bar.style.transform = `scaleX(${progressRatio.toFixed(4)})`;
 
-      /* 2. Hero metadata strip sequential highlight (pinned on md+ viewports) */
+      /* 2. Hero metadata strip sequential highlight (scrubbed on md+, scroll-linked on mobile) */
       const hero = document.getElementById('hero-slide');
       if (hero && performance.now() >= heroScrollLockUntil) {
         const heroRect = hero.getBoundingClientRect();
@@ -2745,8 +2836,8 @@
             nextMetaIdx = Math.min(3, Math.floor(clamped * 3.999));
           }
         } else {
-          const heroProg = Math.min(1, Math.max(0, -heroRect.top / Math.max(1, heroRect.height * 0.6)));
-          nextMetaIdx = heroProg > 0.04 ? Math.min(3, Math.floor(heroProg * 4)) : 0;
+          const heroProg = Math.min(1, Math.max(0, (stickyOffset - heroRect.top + 80) / Math.max(1, heroRect.height * 0.72)));
+          nextMetaIdx = heroProg > 0.08 ? Math.min(3, Math.floor(heroProg * 3.999)) : 0;
         }
 
         if (nextMetaIdx !== activeHeroMetaIdx) {
@@ -2759,15 +2850,24 @@
       syncPhaseWithScroll();
       syncDeckWithScroll();
 
-      /* 4. Multi-layer parallax (batched reads before writes) */
+      /* 4. Multi-layer parallax anchored to non-sticky sections (zero feedback loop) */
       if (!prefersReducedMotion && cachedParallaxEls.length) {
         const shifts = [];
+        const maxShift = vw < 768 ? 72 : 110;
+        const rectCache = new Map();
         for (let i = 0; i < cachedParallaxEls.length; i += 1) {
           const item = cachedParallaxEls[i];
-          const rect = item.el.getBoundingClientRect();
-          if (rect.bottom < -160 || rect.top > vh + 160) continue;
-          const offsetFromCenter = rect.top + rect.height / 2 - vh / 2;
-          const shiftY = Math.max(-110, Math.min(110, offsetFromCenter * item.speed * 0.45));
+          const anchor = item.anchor || item.el;
+          let rect = rectCache.get(anchor);
+          if (!rect) {
+            rect = anchor.getBoundingClientRect();
+            rectCache.set(anchor, rect);
+          }
+          if (rect.bottom < -180 || rect.top > vh + 180) continue;
+          const totalTravel = Math.max(1, vh + rect.height);
+          const progress = (vh - rect.top) / totalTravel;
+          const centered = Math.max(-0.6, Math.min(0.6, progress - 0.5));
+          const shiftY = Math.max(-maxShift, Math.min(maxShift, centered * item.speed * 260));
           shifts.push([item.el, shiftY]);
         }
         for (let i = 0; i < shifts.length; i += 1) {
@@ -2784,7 +2884,7 @@
         if (mRect.bottom > 0 && mRect.top < vh) {
           const mProg = Math.min(1, Math.max(0, (vh - mRect.top) / (vh + mRect.height)));
           if (!prefersReducedMotion) {
-            const dx = (mProg - 0.5) * 90;
+            const dx = (mProg - 0.5) * (vw < 768 ? 56 : 90);
             wrapTop.style.transform = `translate3d(${(-dx).toFixed(1)}px, 0, 0)`;
             wrapBottom.style.transform = `translate3d(${dx.toFixed(1)}px, 0, 0)`;
           }
@@ -2845,8 +2945,21 @@
         resizeTickPending = true;
         requestAnimationFrame(() => {
           resizeTickPending = false;
-          updateStickyFit();
-          positionWeekPillSlider();
+          const vw = window.innerWidth || 1024;
+          const vh = window.innerHeight || 800;
+          const widthChanged = Math.abs(vw - lastViewportW) > 2;
+          const majorHeightChanged = Math.abs(vh - lastViewportH) > 140;
+
+          if (widthChanged && vw >= 768) closeMobileMenu();
+
+          if (widthChanged || majorHeightChanged) {
+            lastViewportW = vw;
+            lastViewportH = vh;
+            updateStickyFit();
+            positionWeekPillSlider();
+          } else {
+            refreshLayoutMetrics();
+          }
           updateScrollEffects();
         });
       }
@@ -2918,10 +3031,82 @@
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.02, rootMargin: '0px 0px -10px 0px' }
       );
 
       elements.forEach((el) => observer.observe(el));
+    }
+
+    function bindHorizontalSwipe(el, onLeft, onRight) {
+      if (!el) return;
+      let startX = 0;
+      let startY = 0;
+      let tracking = false;
+
+      el.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          tracking = true;
+        },
+        { passive: true }
+      );
+
+      el.addEventListener(
+        'touchend',
+        (e) => {
+          if (!tracking || !e.changedTouches.length) return;
+          tracking = false;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            if (dx < 0) onLeft();
+            else onRight();
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    function initTouchInteractions() {
+      const clearScrollLocks = () => {
+        wheelScrollLockUntil = 0;
+        phaseScrollLockUntil = 0;
+        deckScrollLockUntil = 0;
+        heroScrollLockUntil = 0;
+      };
+      window.addEventListener('touchmove', clearScrollLocks, { passive: true });
+      window.addEventListener('wheel', clearScrollLocks, { passive: true });
+
+      bindHorizontalSwipe(
+        document.querySelector('#who-is-it-for .wheel-graphic-box'),
+        () => stepWheelStage(1),
+        () => stepWheelStage(-1)
+      );
+      bindHorizontalSwipe(
+        document.getElementById('activeWeekCardContainer'),
+        () => {
+          if (activeDeckMode === 'deck') selectWeek(activeWeekNum === 10 ? 1 : activeWeekNum + 1, true, true);
+        },
+        () => {
+          if (activeDeckMode === 'deck') selectWeek(activeWeekNum === 1 ? 10 : activeWeekNum - 1, true, true);
+        }
+      );
+
+      /* Close mobile nav drawer on outside tap or Escape */
+      document.addEventListener('click', (e) => {
+        const menu = document.getElementById('mobileMenu');
+        const btn = document.getElementById('mobileMenuBtn');
+        if (!menu || menu.classList.contains('hidden')) return;
+        if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+          closeMobileMenu();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMobileMenu();
+      });
     }
 
     function initKeyboardNav() {
@@ -2985,6 +3170,7 @@
         initScrollReveal();
         initOffscreenPausing();
         initKeyboardNav();
+        initTouchInteractions();
         updateStickyFit();
         updateScrollEffects();
 
